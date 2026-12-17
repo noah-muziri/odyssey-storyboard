@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" data-buttons="solid" data-radius="sharp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Odyssey — A Hero’s Journey in Thirteen Panels</title>
+  <meta name="description" content="Homer’s Odyssey retold as a visual Hero’s Journey: thirteen storyboard panels, each paired with a real work of classical art from Wikimedia Commons.">
+  <meta name="theme-color" content="#14100d">
+  <meta property="og:title" content="The Odyssey — A Hero’s Journey in Thirteen Panels">
+  <meta property="og:description" content="From the peace of Ithaca to the bed he built with his own hands: thirteen storyboard panels, told through classical paintings.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero_turner_1200.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100d'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23e58a52' text-anchor='middle'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/hero_turner.jpg" imagesrcset="assets/images/hero_turner_1200.jpg 1200w, assets/images/hero_turner_1600.jpg 1600w, assets/images/hero_turner.jpg 2000w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/kit/motion/motion.css">
+  <style>
+/* ---------- tokens: black glaze, wine-dark sea, clay daylight ---------- */
+:root {
+  --glaze: #14100d; --glaze-2: #1d1713; --bone: #f1e6d2; --bone-muted: #b9ab95; --clay: #e58a52; --clay-deep: #a3401c;
+  --bg: var(--glaze); --ink: var(--bone); --muted: var(--bone-muted); --accent: var(--clay);
+  --line: color-mix(in oklab, var(--ink) 16%, transparent); --line-strong: color-mix(in oklab, var(--ink) 34%, transparent);
+  --card: var(--glaze-2);
+  --action: var(--clay); --action-ink: #1a0e07;
+  --font-display: "Gloock", "Bodoni 72", Georgia, serif; --display-weight: 400; --display-tracking: -0.01em;
+  --font-text: "Newsreader", Georgia, serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --t-h2: clamp(1.7rem, 1.1rem + 2.1vw, 2.75rem);
+  --edge: clamp(20px, 4.4vw, 64px); --gutter: 24px;
+  --header-h: 68px; --split-gap: clamp(32px, 5vw, 88px);
+  --s-2: 8px; --r-btn: 0px; --ease: cubic-bezier(.2,.8,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--accent); color: var(--glaze); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: min(1320px, 100% - 2 * var(--edge)); margin-inline: auto; }
+.label { display: block; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 300; padding: 12px 18px; background: var(--bone); color: var(--glaze); font-family: var(--font-label); font-weight: 600; text-decoration: none; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+
+/* ---------- buttons (the kit's motion layer moves them) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1px solid transparent; border-radius: var(--r-btn); font-family: var(--font-label); font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn--primary { background: var(--action); color: var(--action-ink); }
+.btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.link { text-decoration: none; }
+
+/* ---------- header ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--header-h); color: #f6ecdc; transition: background-color .25s, border-color .25s; border-bottom: 1px solid transparent; }
+.site-header.is-solid { background: color-mix(in oklab, var(--glaze) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: rgba(241,230,210,.1); }
+.site-header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
+.brand__mark { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--clay); }
+.brand__name { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .01em; }
+.site-nav { display: flex; align-items: center; }
+.site-nav__link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: rgba(246,236,220,.78); transition: color var(--m-in, 150ms); }
+.site-nav__n { font-family: var(--font-display); font-size: .95rem; letter-spacing: 0; color: var(--clay); text-transform: none; }
+.site-nav__link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-out, 120ms) var(--ease); }
+.site-nav__link:hover, .site-nav__link.is-current { color: #fff8ec; }
+.site-nav__link:hover::after, .site-nav__link:focus-visible::after { transform: scaleX(1); transition-duration: var(--m-in, 150ms); }
+.site-nav__link.is-current::after { transform: scaleX(1); height: 2px; background: var(--clay); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; color: #f8eedd; background: #120d0a; isolation: isolate; }
+.hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 42% 38%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(14,9,6,.94) 0%, rgba(14,9,6,.78) 30%, rgba(14,9,6,.2) 58%, rgba(14,9,6,0) 72%),
+              linear-gradient(to bottom, rgba(14,9,6,.55) 0, rgba(14,9,6,0) 140px); }
+.hero__content { padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(28px, 6vh, 64px); }
+.hero__kicker { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--clay); }
+.hero__title { margin-top: .12em; font-family: var(--font-display); font-weight: 400; font-size: clamp(3.4rem, 14.2vw, 14.5rem); line-height: .86; letter-spacing: -.025em; }
+.hero__byline { margin-top: clamp(10px, 1.6vh, 18px); font-style: italic; font-size: clamp(1.2rem, 1rem + .8vw, 1.8rem); color: rgba(248,238,221,.92); }
+.hero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; margin-top: clamp(20px, 3.6vh, 40px); padding-top: clamp(20px, 3vh, 32px); border-top: 1px solid rgba(248,238,221,.22); }
+.hero__lead { grid-column: 1 / span 6; grid-row: 1; max-width: 46ch; font-size: clamp(1.05rem, .95rem + .35vw, 1.3rem); line-height: 1.5; color: rgba(248,238,221,.9); }
+.hero__actions { grid-column: 1 / span 6; grid-row: 2; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn--secondary { color: #f8eedd; border-color: rgba(248,238,221,.4); }
+.hero__facts { grid-column: 8 / -1; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; align-content: start; }
+.hero__facts div { padding-left: 16px; border-left: 1px solid rgba(248,238,221,.22); }
+.hero__facts dt { font-family: var(--font-label); font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(248,238,221,.66); }
+.hero__facts dd { font-family: var(--font-display); font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.8rem); line-height: 1.1; }
+.hero__greek dd { font-family: var(--font-text); letter-spacing: .06em; color: var(--clay); }
+
+/* ---------- prologue ---------- */
+.prologue { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 40px) 72px; background: var(--glaze); }
+.prologue__title { margin-top: 18px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.6rem); line-height: .98; letter-spacing: -.02em; max-width: 16ch; }
+.prologue__title em { font-style: normal; color: var(--accent); }
+.prologue [data-moment] { margin-top: clamp(24px, 4vh, 44px); }
+.prologue__statement { font-family: var(--font-text); font-size: clamp(1.3rem, 1rem + 1.1vw, 2rem); line-height: 1.32; max-width: 40ch; }
+.prologue__statement strong { font-weight: 500; }
+.act-cards { margin-top: clamp(36px, 6vh, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.act-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; padding: 14px; background: var(--card); border: 1px solid var(--line); text-decoration: none; }
+.act-card:hover { border-color: var(--line-strong); }
+.act-card__media { display: block; aspect-ratio: 1; overflow: hidden; }
+.act-card__media img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--m-image, 600ms) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .act-card:hover .act-card__media img { scale: 1.03; } }
+.act-card__body { display: grid; gap: 2px; padding-top: 2px; }
+.act-card__n { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); line-height: 1; }
+.act-card__name { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
+.act-card__range { font-family: var(--font-label); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.act-card__desc { margin-top: 6px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+
+/* ---------- acts: each its own ground ---------- */
+.act--initiation { --bg: #2a0f17; --card: #3a1620; --ink: #f6e5d8; --muted: #cfaea4; --accent: #f29467; --action: #f29467; }
+.act--return { --bg: #ead3b5; --card: #f3e2c9; --ink: #1e140d; --muted: #5a4535; --accent: #a3401c; --action: #a3401c; --action-ink: #fff4e6; }
+.act-open, .panel { background: var(--bg); color: var(--ink); }
+.act-open { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 24px) 40px; border-bottom: 1px solid var(--line); }
+.act__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: center; }
+.act__art { grid-column: 1 / span 7; display: flex; justify-content: center; }
+.act__art img { width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 72px); box-shadow: 0 30px 60px -36px rgba(0,0,0,.7); }
+.act__copy { grid-column: 8 / -1; }
+.act__numeral { font-family: var(--font-display); font-size: clamp(5rem, 9vw, 9rem); line-height: .8; margin-bottom: 24px; letter-spacing: -.04em; color: var(--accent); }
+.act__title { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(3.2rem, 2rem + 5vw, 7.5rem); line-height: .92; letter-spacing: -.02em; }
+.act__tagline { margin-top: 22px; font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); line-height: 1.4; max-width: 30ch; color: var(--muted); }
+.route { position: relative; display: flex; flex-wrap: wrap; gap: 10px 0; margin-top: 28px; font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.route li { position: relative; display: flex; align-items: center; }
+.route li::before { content: ""; width: 9px; height: 9px; margin-right: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.route li:first-child::before { background: var(--accent); }
+.act__index { margin-top: 32px; border-top: 1px solid var(--line); }
+.act__index a { display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: 1.12rem; line-height: 1.3; text-decoration: none; transition: color var(--m-out, 120ms); }
+.act__index a span { flex: none; width: 2.6em; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.act__index a:hover { color: var(--accent); }
+.route li:not(:last-child)::after { content: ""; display: block; width: clamp(16px, 2vw, 32px); height: 1px; margin-inline: 10px; background: var(--line-strong); }
+
+/* ---------- panels: one screen each ---------- */
+.panel { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 28px) 56px; border-bottom: 1px solid var(--line); }
+.panel__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: 26px; align-items: start; }
+.panel__head { grid-column: 8 / -1; grid-row: 1; }
+.panel__body { grid-column: 8 / -1; grid-row: 2; }
+.panel__art { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+.panel--flip .panel__head { grid-column: 1 / span 5; }
+.panel--flip .panel__body { grid-column: 1 / span 5; }
+.panel--flip .panel__art { grid-column: 7 / -1; }
+.panel__head { align-self: end; }
+.panel__art { position: relative; align-self: center; display: flex; justify-content: center; }
+.panel__body { display: grid; gap: 26px; align-content: start; }
+.panel__kicker { display: flex; align-items: baseline; gap: 14px; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.panel__num { font-family: var(--font-display); font-size: 3.4rem; line-height: .8; letter-spacing: -.02em; color: var(--accent); }
+.panel__title { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 1.3rem + 2.6vw, 3.9rem); line-height: 1; letter-spacing: -.015em; }
+.panel__place { margin-top: 10px; font-style: italic; font-size: 1.3rem; color: var(--muted); }
+
+.plate { display: block; width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 120px); aspect-ratio: var(--ar); overflow: hidden; background: color-mix(in oklab, var(--ink) 8%, var(--bg)); box-shadow: 0 30px 60px -36px rgba(0,0,0,.7); }
+.plate img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--m-image, 600ms) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .plate:hover img { scale: 1.025; } }
+.panel--tall .plate { height: calc(100svh - var(--header-h) - 120px); max-height: 760px; }
+.panel:not(.panel--tall) .plate { width: 100%; }
+
+.dialogue { display: grid; gap: 16px; padding-left: 20px; border-left: 2px solid var(--accent); }
+.speaker { display: block; font-family: var(--font-label); font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.line { margin-top: 3px; font-style: italic; font-size: clamp(1.3rem, 1.05rem + .6vw, 1.7rem); line-height: 1.22; }
+.line--sfx { font-style: normal; font-family: var(--font-display); letter-spacing: .04em; color: var(--accent); }
+.line--plain { font-style: normal; }
+.direction { margin-right: .4em; font-style: normal; font-family: var(--font-label); font-size: .55em; font-weight: 600; letter-spacing: .14em; vertical-align: .25em; color: var(--muted); }
+.panel__notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.panel__notes .label { color: var(--muted); margin-bottom: 6px; }
+.scene ul { display: grid; gap: 2px; }
+.scene li { position: relative; padding-left: 18px; font-size: 1rem; line-height: 1.45; color: var(--muted); }
+.scene li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+.caption p { font-size: 1.02rem; line-height: 1.55; }
+
+.panel--coda .panel__art { flex-direction: column; align-items: center; }
+.plate-wrap { position: relative; display: block; max-width: 100%; }
+.stamp { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; padding: 14px 18px; border: 3px solid #c8321f; background: rgba(234,211,181,.88); color: #b02a18; font-family: var(--font-label); font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.stamp strong { font-family: var(--font-display); font-size: 2.6rem; font-weight: 400; letter-spacing: 0; line-height: 1; }
+
+/* ---------- credits ---------- */
+.credits { padding-block: calc(var(--header-h) + 40px) 80px; background: var(--glaze); min-height: 100svh; }
+.credits__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px var(--gutter); align-items: end; }
+.credits__head .label { grid-column: 1 / -1; }
+.credits__title { grid-column: 1 / span 6; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem); line-height: 1; letter-spacing: -.02em; }
+.credits__intro { grid-column: 8 / -1; max-width: 60ch; font-size: 1.02rem; color: var(--muted); }
+.credits__intro a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.credit-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--line); }
+.credit { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.credit img { width: 56px; height: 56px; object-fit: cover; }
+.credit__panel { font-family: var(--font-label); font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.credit__title { margin-top: 2px; font-style: italic; font-size: 1rem; line-height: 1.3; }
+.credit__artist { font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.credit__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 2px; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.credit__meta a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--glaze); border-top: 1px solid var(--line); color: var(--muted); }
+.site-footer__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding-block: 28px; font-family: var(--font-label); font-size: .78rem; letter-spacing: .02em; }
+.site-footer__inner p { grid-column: 1 / span 9; }
+.site-footer__name { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.site-footer__top { grid-column: 11 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; flex: none; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .act-card { grid-template-columns: minmax(0, 1fr); }
+  .act-card__media { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1200px) { .credit-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .credit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .credit-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  :root { --header-h: 60px; }
+  .hero__lead, .hero__actions, .hero__facts { grid-column: 1 / -1; grid-row: auto; }
+  .hero__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .act-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .act-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .act-card__media { aspect-ratio: 1; }
+  .act__art, .act__copy { grid-column: 1 / -1; }
+  .act__art { justify-content: flex-start; }
+  .act__art img { max-height: 54svh; }
+  .act__numeral { font-size: clamp(4rem, 16vw, 7rem); margin-bottom: 12px; }
+  .panel { padding-block: calc(var(--header-h) + 28px) 56px; }
+  .panel__grid { grid-template-rows: none; row-gap: 24px; }
+  .panel__head, .panel__body, .panel__art, .panel--flip .panel__head, .panel--flip .panel__body, .panel--flip .panel__art { grid-column: 1 / -1; grid-row: auto; }
+  .panel__art { justify-content: flex-start; }
+  .panel--tall .plate { height: auto; max-height: 76svh; width: auto; }
+  .plate { max-height: none; }
+  .credits__title, .credits__intro { grid-column: 1 / -1; }
+  .site-footer__inner p, .site-footer__top { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .brand__name { display: none; }
+  .site-nav__link { padding: 0 8px; font-size: .66rem; letter-spacing: .08em; }
+  .site-nav__link::after { left: 8px; right: 8px; }
+  .site-nav__n { display: none; }
+  .site-nav__link--credits { display: none; }
+  .hero__bg { object-position: 41% 30%; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__greek { display: none; }
+  .panel__num { font-size: 2.6rem; }
+  .stamp { right: 10px; top: 10px; padding: 8px 12px; }
+  .stamp strong { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .plate img, .act-card__media img { transition: none; } }
+
+  </style>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/kit/moments/moments.js"><link rel="modulepreload" href="assets/kit/moments/lib.js">
+</head>
+<body id="top">
+<!-- Design: "red-figure". Black-glaze ground for Departure, Homer's wine-dark sea for Initiation,
+     clay daylight for the Return. Display Gloock, text Newsreader, labels Instrument Sans.
+     Motion: hero entrance (kit motion layer), hover on every link and plate, one moment:
+     word-highlight on the prologue statement. -->
+<a class="skip-link" href="#main">Skip to the story</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top" aria-label="The Odyssey, back to the top">
+      <span class="brand__mark" aria-hidden="true">Ω</span><span class="brand__name">The Odyssey</span>
+    </a>
+    <nav class="site-nav" aria-label="The three acts">
+      <a class="site-nav__link" href="#act-departure" data-section="act-departure"><span class="site-nav__n" aria-hidden="true">I</span>Departure</a>
+      <a class="site-nav__link" href="#act-initiation" data-section="act-initiation"><span class="site-nav__n" aria-hidden="true">II</span>Initiation</a>
+      <a class="site-nav__link" href="#act-return" data-section="act-return"><span class="site-nav__n" aria-hidden="true">III</span>Return</a>
+      <a class="site-nav__link site-nav__link--credits" href="#credits" data-section="credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" data-enter aria-labelledby="hero-title">
+    <img class="hero__bg" src="assets/images/hero_turner.jpg" srcset="assets/images/hero_turner_1200.jpg 1200w, assets/images/hero_turner_1600.jpg 1600w, assets/images/hero_turner.jpg 2000w" sizes="100vw" alt="Turner’s painting of Odysseus’ golden galley rowing out of the Cyclops’ bay at sunrise, its sails and banners lit, the blinded giant a shape in the smoke above the cliffs." width="2000" height="1301" fetchpriority="high" decoding="async">
+    <div class="wrap hero__content">
+      <p class="hero__kicker">A Hero’s Journey in thirteen panels</p>
+      <h1 class="hero__title" id="hero-title">The Odyssey</h1>
+      <p class="hero__byline">By Noah Muziri</p>
+      <div class="hero__foot">
+        <p class="hero__lead">A king leaves home for war, loses ten years at Troy and ten more at sea, and returns at last to the wife and son he left behind. Homer’s epic, retold through the twelve stages of the Hero’s Journey—and one deliberate exception.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#act-departure">Begin the journey</a>
+          <a class="btn btn--secondary" href="#credits">See the artwork credits</a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>Panels</dt><dd>13</dd></div>
+          <div><dt>Acts</dt><dd>3</dd></div>
+          <div><dt>Years away</dt><dd>20</dd></div>
+          <div class="hero__greek"><dt>In Greek</dt><dd lang="el">ΟΔΥΣΣΕΙΑ</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="prologue" id="prologue" aria-labelledby="prologue-title">
+    <div class="wrap">
+      <p class="label">The shape of the story</p>
+      <h2 class="prologue__title" id="prologue-title">Twenty years. <em>Three acts.</em> One way home.</h2>
+      <div data-moment="word-highlight">
+        <p class="prologue__statement">Odysseus’ voyage home is the founding story of the <strong>Hero’s Journey.</strong> These thirteen panels follow its stages—departure, initiation, and return—pairing each scene from Homer’s epic with an existing work of classical art.</p>
+      </div>
+      <nav class="act-cards" aria-label="Jump to an act">
+          <a class="act-card card" href="#act-departure">
+            <span class="act-card__media"><img src="assets/images/thumbs/panel_02.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+            <span class="act-card__body">
+              <span class="act-card__n" aria-hidden="true">I</span>
+              <span class="act-card__name">Departure</span>
+              <span class="act-card__range">Panels 01–05</span>
+              <span class="act-card__desc">Ithaca, the call to war, and the point of no return.</span>
+            </span>
+          </a>
+          <a class="act-card card" href="#act-initiation">
+            <span class="act-card__media"><img src="assets/images/thumbs/panel_07.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+            <span class="act-card__body">
+              <span class="act-card__n" aria-hidden="true">II</span>
+              <span class="act-card__name">Initiation</span>
+              <span class="act-card__range">Panels 06–11</span>
+              <span class="act-card__desc">Islands, monsters, gods, and the long lesson of restraint.</span>
+            </span>
+          </a>
+          <a class="act-card card" href="#act-return">
+            <span class="act-card__media"><img src="assets/images/thumbs/panel_12.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+            <span class="act-card__body">
+              <span class="act-card__n" aria-hidden="true">III</span>
+              <span class="act-card__name">Return</span>
+              <span class="act-card__range">Panel 12 + Coda</span>
+              <span class="act-card__desc">The bed, the scar, and what is worth protecting.</span>
+            </span>
+          </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="act-open act--departure" id="act-departure" data-act="act-departure" aria-labelledby="act-departure-title">
+      <div class="wrap act__grid">
+        <div class="act__art"><img src="assets/images/act_1_mykonos.jpg" srcset="assets/images/sm/act_1_mykonos.jpg 760w, assets/images/act_1_mykonos.jpg 1300w" sizes="(max-width: 900px) 92vw, 55vw" alt="Relief on a clay storage jar from Mykonos: the wooden horse on wheels, Greek warriors’ faces showing through hatches in its side, soldiers with round shields around it." width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <div class="act__copy">
+          <p class="act__numeral" aria-hidden="true">I</p>
+          <p class="label">Act One · Panels 01–05</p>
+          <h2 class="act__title" id="act-departure-title">Departure</h2>
+          <p class="act__tagline">The known world, the call that breaks it, and the step from which there is no return.</p>
+          <ol class="route" aria-label="Where this act goes"><li>Ithaca</li><li>The call</li><li>The threshold</li></ol>
+          <ol class="act__index" aria-label="Panels in Act One"><li><a href="#panel-01"><span>01</span>The Ordinary World</a></li><li><a href="#panel-02"><span>02</span>The Call to Adventure</a></li><li><a href="#panel-03"><span>03</span>Refusal of the Call</a></li><li><a href="#panel-04"><span>04</span>Meeting with the Mentor</a></li><li><a href="#panel-05"><span>05</span>Crossing the Threshold</a></li></ol>
+        </div>
+      </div>
+  </section>
+
+    <section class="panel act--departure" id="panel-01" data-act="act-departure" aria-labelledby="panel-01-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">01</span><span>Stage 1 of 12</span></p>
+          <h3 class="panel__title" id="panel-01-title">The Ordinary World</h3>
+          <p class="panel__place">Ithaca</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Hector_Leroux--Penelope_and_Telemachus.jpg" target="_blank" rel="noopener" style="--ar: 1053 / 564" aria-label="Penelope and Telemachus: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_01.jpg" srcset="assets/images/sm/panel_01.jpg 760w, assets/images/panel_01.jpg 1053w" sizes="(max-width: 900px) 92vw, 50vw" alt="Penelope sits spinning wool on a sunlit stone terrace above the sea, while Telemachus leans over a parapet, gazing out toward the horizon of Ithaca." width="1053" height="564" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Life is good. I am king.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>A peaceful Greek island palace.</li><li>Odysseus stands with Penelope and baby Telemachus.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Meet Odysseus, king of Ithaca. He lives in peace with his wife Penelope and infant son Telemachus. Life is stable, ordered, and good—everything he will soon lose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--departure panel--flip" id="panel-02" data-act="act-departure" aria-labelledby="panel-02-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">02</span><span>Stage 2 of 12</span></p>
+          <h3 class="panel__title" id="panel-02-title">The Call to Adventure</h3>
+          <p class="panel__place">A Messenger Arrives</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:The_Embarkation_of_Ulysses_by_Erastus_Salisbury_Field.jpg" target="_blank" rel="noopener" style="--ar: 1280 / 848" aria-label="The Embarkation of Ulysses: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_02.jpg" srcset="assets/images/sm/panel_02.jpg 760w, assets/images/panel_02.jpg 1280w" sizes="(max-width: 900px) 92vw, 50vw" alt="A brightly colored folk painting of a harbor: Greek ships with white sails and red pennants put out to sea while crowds wave from the quay below a classical palace." width="1280" height="848" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Herald</span><p class="line">“THE TROJANS HAVE TAKEN HELEN. ALL GREEK KINGS MUST FIGHT!”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“But... my family...”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Agamemnon’s herald stands at the palace door.</li><li>He unrolls a scroll sealed with wax.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>A messenger arrives from Agamemnon: the Greek armies need Odysseus for the Trojan War. As a king and commander, he cannot refuse. The war drags him away from home and begins his twenty-year journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--departure panel--tall" id="panel-03" data-act="act-departure" aria-labelledby="panel-03-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">03</span><span>Stage 3 of 12</span></p>
+          <h3 class="panel__title" id="panel-03-title">Refusal of the Call</h3>
+          <p class="panel__place">The Madness Trick</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Odysseus_fakes_insanity_(Ptuj_Ormo%C5%BE_Regional_Museum).jpg" target="_blank" rel="noopener" style="--ar: 1236 / 1600" aria-label="Odysseus Fakes Insanity: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_03.jpg" srcset="assets/images/sm/panel_03.jpg 587w, assets/images/panel_03.jpg 927w" sizes="(max-width: 900px) 92vw, 50vw" alt="A Renaissance tapestry: Odysseus drives a plow hitched to an ox and a horse, while the helmeted messenger Palamedes crouches beside the infant Telemachus in the field." width="1236" height="1600" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“HAHAHA! I AM CRAZY! I CANNOT GO TO WAR!”</p></div>
+          <div class="speech"><span class="speaker">Messenger</span><p class="line">“Nice try, king. The trick is exposed.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus plows a field with oxen.</li><li>He throws salt instead of seeds.</li><li>He drools and laughs wildly.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Odysseus tries to dodge the draft by pretending to be insane—plowing a field and sowing salt. But his trick is spotted and exposed. Forced onto the ships, he leaves Ithaca against his will.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--departure panel--flip" id="panel-04" data-act="act-departure" aria-labelledby="panel-04-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">04</span><span>Stage 4 of 12</span></p>
+          <h3 class="panel__title" id="panel-04-title">Meeting with the Mentor</h3>
+          <p class="panel__place">Athena Appears</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Athena_appearing_to_Odysseus_to_reveal_the_Island_of_Ithaca_by_Giuseppe_Bottani.jpg" target="_blank" rel="noopener" style="--ar: 1600 / 1241" aria-label="Athena Appearing to Odysseus to Reveal the Island of Ithaca: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_04.jpg" srcset="assets/images/sm/panel_04.jpg 760w, assets/images/panel_04.jpg 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Athena, in a plumed helmet and blue armor, stands beside Odysseus on a rocky shore and points across the water toward the distant island of Ithaca." width="1600" height="1241" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Athena</span><p class="line">“Your mind is your weapon. Use it, and you will win.”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Wisdom wins wars.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Athena, glowing with golden light, stands beside Odysseus.</li><li>She places a hand on his shoulder.</li><li>An owl flies overhead.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Enter Athena, goddess of wisdom. She is Odysseus’ guide from start to finish—helping him build the Trojan Horse, pleading with Zeus, and appearing in disguise to advise him. Her gift is cunning: the hero’s greatest weapon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--departure panel--tall" id="panel-05" data-act="act-departure" aria-labelledby="panel-05-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">05</span><span>Stage 5 of 12</span></p>
+          <h3 class="panel__title" id="panel-05-title">Crossing the Threshold</h3>
+          <p class="panel__place">Sailing Away</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Adolf_hir%C3%A9my-hirschl,_la_nave_di_ulisse_tra_scilla_e_cariddi,_1910_ca._(kunkel_fine_art,_monaco_di_b.).jpg" target="_blank" rel="noopener" style="--ar: 1102 / 1600" aria-label="The Ship of Ulysses between Scylla and Charybdis: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_05.jpg" srcset="assets/images/sm/panel_05.jpg 523w, assets/images/panel_05.jpg 826w" sizes="(max-width: 900px) 92vw, 50vw" alt="A dark, gold-lit painting of an ancient ship heaving through mountainous waves, its crew huddled beneath a mast as a storm glows around them." width="1102" height="1600" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“We’re not in Ithaca anymore.”</p></div>
+          <div class="speech"><span class="speaker">Sound effect</span><p class="line line--sfx">CRACK! THUNDER!</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>A Greek ship sails into a storm.</li><li>Troy burns in the background.</li><li>Lightning splits the sky.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Odysseus sails away from Troy—the point of no return. He leaves the known world of battle and enters a strange world of monsters, gods, and unknown islands. A storm immediately hits: the adventure has begun.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="act-open act--initiation" id="act-initiation" data-act="act-initiation" aria-labelledby="act-initiation-title">
+      <div class="wrap act__grid">
+        <div class="act__art"><img src="assets/images/act_2_sirens.jpg" srcset="assets/images/sm/act_2_sirens.jpg 723w, assets/images/act_2_sirens.jpg 1333w" sizes="(max-width: 900px) 92vw, 55vw" alt="A black-glazed Greek jar painted in orange: Odysseus bound to the mast of his ship while bird-bodied Sirens circle above the rowers." width="1333" height="1400" loading="lazy" decoding="async"></div>
+        <div class="act__copy">
+          <p class="act__numeral" aria-hidden="true">II</p>
+          <p class="label">Act Two · Panels 06–11</p>
+          <h2 class="act__title" id="act-initiation-title">Initiation</h2>
+          <p class="act__tagline">Islands, monsters, gods, and the long ordeal of learning restraint.</p>
+          <ol class="route" aria-label="Where this act goes"><li>Calypso</li><li>The Cyclops</li><li>The Sirens</li><li>The orchard</li></ol>
+          <ol class="act__index" aria-label="Panels in Act Two"><li><a href="#panel-06"><span>06</span>Belly of the Whale</a></li><li><a href="#panel-07"><span>07</span>Road of Trials</a></li><li><a href="#panel-08"><span>08</span>Meeting with the Goddess</a></li><li><a href="#panel-09"><span>09</span>Woman as Temptress</a></li><li><a href="#panel-10"><span>10</span>Atonement with the Father</a></li><li><a href="#panel-11"><span>11</span>Apotheosis</a></li></ol>
+        </div>
+      </div>
+  </section>
+
+    <section class="panel act--initiation panel--flip" id="panel-06" data-act="act-initiation" aria-labelledby="panel-06-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">06</span><span>Stage 6 of 12</span></p>
+          <h3 class="panel__title" id="panel-06-title">Belly of the Whale</h3>
+          <p class="panel__place">Calypso’s Island</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_008.jpg" target="_blank" rel="noopener" style="--ar: 1600 / 1110" aria-label="Ulysses and Calypso: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_06.jpg" srcset="assets/images/sm/panel_06.jpg 760w, assets/images/panel_06.jpg 1400w" sizes="(max-width: 900px) 92vw, 50vw" alt="Odysseus stands on a rocky shore in a dark blue cloak, gazing out to sea, while the nymph Calypso sits at the mouth of a cave with a lyre and a sweep of red cloth." width="1600" height="1110" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Calypso</span><p class="line">“Stay with me forever. I offer you immortality.”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“I choose home.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus sits alone on a beautiful beach.</li><li>Calypso, a glowing goddess, offers him a cup.</li><li>A magical golden aura surrounds the island.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Trapped on Calypso’s island for seven years, Odysseus lives in an isolated, womb-like world. She offers him immortality—but he refuses. He chooses mortal life and home, completing an inner transformation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--initiation" id="panel-07" data-act="act-initiation" aria-labelledby="panel-07-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">07</span><span>Stage 7 of 12</span></p>
+          <h3 class="panel__title" id="panel-07-title">Road of Trials</h3>
+          <p class="panel__place">The Cyclops</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Alessandro_Allori_-_The_Blinding_of_Polyphemus.jpg" target="_blank" rel="noopener" style="--ar: 1600 / 758" aria-label="The Blinding of Polyphemus: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_07.jpg" srcset="assets/images/sm/panel_07.jpg 760w, assets/images/panel_07.jpg 1400w" sizes="(max-width: 900px) 92vw, 50vw" alt="A semicircular fresco of Odysseus and his men driving a sharpened stake into the eye of the giant Polyphemus, who lies on the ground, while their ship waits in the bay beyond." width="1600" height="758" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“My name is NOBODY!”</p></div>
+          <div class="speech"><span class="speaker">Cyclops</span><p class="line">“ONE EYE... MY EYE!”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>A huge one-eyed giant roars.</li><li>Odysseus holds a sharpened olive stake.</li><li>The crew hides behind sheep.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>The wanderings become a gauntlet of tests: blinding the Cyclops with cunning, resisting Circe’s magic, steering past the Sirens, and surviving Scylla and Charybdis. Each trial strips away his warrior arrogance and teaches restraint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--initiation panel--flip panel--tall" id="panel-08" data-act="act-initiation" aria-labelledby="panel-08-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">08</span><span>Stage 8 of 12</span></p>
+          <h3 class="panel__title" id="panel-08-title">Meeting with the Goddess</h3>
+          <p class="panel__place">Loyalty to Penelope</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Angelica_Kauffmann_(1741-1807)_-_Penelope_at_Her_Loom_-_FAH1975.33_-_Brighton_Museum_%5E_Art_Gallery.jpg" target="_blank" rel="noopener" style="--ar: 852 / 1200" aria-label="Penelope at Her Loom: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_08.jpg" srcset="assets/images/sm/panel_08.jpg 539w, assets/images/panel_08.jpg 852w" sizes="(max-width: 900px) 92vw, 50vw" alt="Penelope, in a gold dress and blue mantle, sits pensively at her loom, her head resting on her hand, with a dog asleep at her feet." width="852" height="1200" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Penelope...”</p></div>
+          <div class="speech"><span class="speaker">Caption box</span><p class="line">“His true love waits at home.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus looks at a mental image of Penelope.</li><li>He turns away from Calypso’s embrace.</li><li>A heart floats between Ithaca and him.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Circe and Calypso offer Odysseus goddess-like love and desire—but he keeps his distance. His true “unconditional love” is loyalty to Penelope. He rejects Calypso’s immortality because mortal family love outweighs divine temptation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--initiation" id="panel-09" data-act="act-initiation" aria-labelledby="panel-09-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">09</span><span>Stage 9 of 12</span></p>
+          <h3 class="panel__title" id="panel-09-title">Woman as Temptress</h3>
+          <p class="panel__place">The Sirens</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Draper_Herbert_James_Ulysses_and_the_Sirens.jpg" target="_blank" rel="noopener" style="--ar: 1589 / 1311" aria-label="Ulysses and the Sirens: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_09.jpg" srcset="assets/images/sm/panel_09.jpg 760w, assets/images/panel_09.jpg 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Odysseus, bound to the mast of his ship, strains against the ropes as golden sirens cling to the vessel and reach up toward the crew." width="1589" height="1311" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Sirens</span><p class="line">“Come to us... forget home...”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“DON’T LISTEN!”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus is tied to the ship’s mast.</li><li>His crew has wax in their ears.</li><li>Beautiful Sirens sing on rocky islands.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>The Sirens sing of knowledge, the past, and comfort—tempting sailors to forget home. Circe turns his crew into pigs, desire devouring reason. Odysseus plugs his crew’s ears with wax and ties himself to the mast, resisting through willpower.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--initiation panel--flip" id="panel-10" data-act="act-initiation" aria-labelledby="panel-10-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">10</span><span>Stage 10 of 12</span></p>
+          <h3 class="panel__title" id="panel-10-title">Atonement with the Father</h3>
+          <p class="panel__place">The Orchard</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Odysseus3.jpg" target="_blank" rel="noopener" style="--ar: 527 / 441" aria-label="Odysseus with the Aged Laertes: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_10.jpg" sizes="(max-width: 900px) 92vw, 50vw" alt="An old engraving with French text: the beggar Odysseus, in a walled garden, makes himself known to his aged father Laertes among garden beds and fruit trees." width="527" height="441" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Father... it’s me.”</p></div>
+          <div class="speech"><span class="speaker">Laertes</span><p class="line"><span class="direction">[WEEPS]</span>“My son!”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Old Laertes works in his orchard.</li><li>Odysseus, disguised as a beggar, rolls up his sleeve.</li><li>He shows the boar-tusk scar on his leg.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Home at last, Odysseus disguises himself as a beggar and tests his father Laertes. In the orchard he reveals the boar-tusk scar on his leg—proof of identity. Father and son weep in recognition as the proud warrior returns as a humble beggar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--initiation panel--tall" id="panel-11" data-act="act-initiation" aria-labelledby="panel-11-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">11</span><span>Stage 11 of 12</span></p>
+          <h3 class="panel__title" id="panel-11-title">Apotheosis</h3>
+          <p class="panel__place">The Discus Throw</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Fontainebleau-Ulysse-20170625.jpg" target="_blank" rel="noopener" style="--ar: 1066 / 1600" aria-label="Odysseus at the Phaeacians’ Games: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_11.jpg" srcset="assets/images/sm/panel_11.jpg 506w, assets/images/panel_11.jpg 932w" sizes="(max-width: 900px) 92vw, 50vw" alt="A white marble statue of the bearded Odysseus stepping forward, a discus held low in his right hand, photographed against a pale sky." width="1066" height="1600" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“When necessary.”</p></div>
+          <div class="speech"><span class="speaker">Crowd</span><p class="line">“WHOA!!!”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus stands in a stadium.</li><li>He throws a bronze discus far into the sky.</li><li>The crowd gasps in amazement.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>At the Phaeacian court, Odysseus throws the discus far beyond everyone else. But he no longer boasts—he says calmly he “only surpasses others when necessary.” Restraint and confidence mark his transformation into a mature king.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="act-open act--return" id="act-return" data-act="act-return" aria-labelledby="act-return-title">
+      <div class="wrap act__grid">
+        <div class="act__art"><img src="assets/images/act_3_relief.jpg" srcset="assets/images/sm/act_3_relief.jpg 645w, assets/images/act_3_relief.jpg 1188w" sizes="(max-width: 900px) 92vw, 55vw" alt="A small terracotta relief: Penelope sits mourning, head bowed, as Odysseus, disguised as a ragged beggar, stands before her." width="1188" height="1400" loading="lazy" decoding="async"></div>
+        <div class="act__copy">
+          <p class="act__numeral" aria-hidden="true">III</p>
+          <p class="label">Act Three · Panel 12 + Coda</p>
+          <h2 class="act__title" id="act-return-title">Return</h2>
+          <p class="act__tagline">The bed, the scar, and the hard-won knowledge of what is worth protecting.</p>
+          <ol class="route" aria-label="Where this act goes"><li>The discus</li><li>The bed</li><li>The road home</li></ol>
+          <ol class="act__index" aria-label="Panels in Act Three"><li><a href="#panel-12"><span>12</span>The Ultimate Boon</a></li><li><a href="#coda"><span>Coda</span>Refusal of the Return</a></li></ol>
+        </div>
+      </div>
+  </section>
+
+    <section class="panel act--return panel--flip" id="panel-12" data-act="act-return" aria-labelledby="panel-12-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">12</span><span>Stage 12 of 12</span></p>
+          <h3 class="panel__title" id="panel-12-title">The Ultimate Boon</h3>
+          <p class="panel__place">Reunion at Last</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Ulysses_and_Penelope.jpg" target="_blank" rel="noopener" style="--ar: 1600 / 1475" aria-label="Ulysses and Penelope: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_12.jpg" srcset="assets/images/sm/panel_12.jpg 760w, assets/images/panel_12.jpg 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Ulysses and Penelope sit close together on a bed beneath a golden drape, hands and glances intertwined, while two attendants appear in a sunlit doorway behind them." width="1600" height="1475" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Penelope</span><p class="line">“Welcome home.”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line"><span class="direction">[SMILES]</span>“I’m home.”</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus embraces Penelope.</li><li>Telemachus stands beside them.</li><li>The great bed they built together is in the background.</li><li>Sunrise over Ithaca.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Odysseus’ true prize is not gold but the achievement of homecoming. He returns to Ithaca, reunites with Penelope, and becomes king again. Twenty years of hardship have given him self-knowledge: he knows who he is and what is worth protecting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return panel--coda panel--tall" id="coda" data-act="act-return" aria-labelledby="coda-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">✕</span><span>Coda · after stage 12</span></p>
+          <h3 class="panel__title" id="coda-title">Refusal of the Return</h3>
+          <p class="panel__place">Not Applicable</p>
+        </header>
+        <div class="panel__art">
+          <div class="plate-wrap"><a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Friedrich_Preller_d._%C3%84._-_Odysseus_nimmt_Abschied_von_Kalypso_-_11545_-_Bavarian_State_Painting_Collections.jpg" target="_blank" rel="noopener" style="--ar: 600 / 998" aria-label="Odysseus Takes Leave of Calypso: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_13.jpg" srcset="assets/images/sm/panel_13.jpg 457w, assets/images/panel_13.jpg 600w" sizes="(max-width: 900px) 92vw, 50vw" alt="On a rocky shore beneath pine trees, Odysseus sits with his head resting on his hand as the nymph Calypso gestures toward the sea and his waiting sailboat." width="600" height="998" loading="lazy" decoding="async">
+          </a>
+          <p class="stamp" aria-hidden="true"><strong>N/A</strong><span>for a good reason</span></p></div>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">The verdict</span><p class="line">“N/A — but for a good reason.”</p></div>
+          <div class="speech"><span class="speaker">The point</span><p class="line line--plain">He is the driving force of his own return.</p></div>
+          </div>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus pushes away Calypso’s cup.</li><li>He points firmly toward Ithaca.</li><li>A giant red X over “STAY FOREVER?”</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>In the 17-stage version, this stage does not apply to Odysseus. He does not refuse to return—he actively rejects Calypso’s immortality and chooses home. This proves his heroic willpower: he is the driving force of his own return.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="credits" id="credits" data-act="credits" aria-labelledby="credits-title">
+    <div class="wrap">
+      <div class="credits__head">
+        <p class="label">Sources &amp; attribution</p>
+        <h2 class="credits__title" id="credits-title">The art of the story</h2>
+        <p class="credits__intro">Every image is an existing painting, vase, relief, tapestry, engraving or sculpture, reproduced from Wikimedia Commons. Nothing on this page was generated. Licence details reflect the Commons file pages as of December 2026; the full list is also in <a href="CREDITS.md">CREDITS.md</a>.</p>
+      </div>
+      <ol class="credit-list">
+          <li class="credit">
+            <img src="assets/images/thumbs/hero_turner.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Opening · The hero image</p>
+              <p class="credit__title">Ulysses Deriding Polyphemus</p>
+              <p class="credit__artist">J. M. W. Turner (English, 1775–1851), 1829. Oil on canvas, National Gallery, London.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Turner_-_Ulysses_deriding_Polyphemus_1829.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses Deriding Polyphemus</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/act_1_mykonos.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Act I · Opening</p>
+              <p class="credit__title">The Mykonos Vase (the Trojan Horse)</p>
+              <p class="credit__artist">Relief pithos, Cycladic, c. 670 BC. Archaeological Museum of Mykonos. Photograph by Travelling Runes.</p>
+              <p class="credit__meta"><span>CC BY-SA 2.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Mykonos_vase.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Mykonos Vase (the Trojan Horse)</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/act_2_sirens.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Act II · Opening</p>
+              <p class="credit__title">Odysseus and the Sirens</p>
+              <p class="credit__artist">The Siren Painter, Attic red-figure stamnos, c. 480–470 BC. British Museum (E440). Photograph by Jastrow.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus_Sirens_BM_E440.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus and the Sirens</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/act_3_relief.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Act III · Opening</p>
+              <p class="credit__title">Odysseus Returns to Penelope</p>
+              <p class="credit__artist">Melian terracotta relief, c. 460–450 BC. Louvre (CA 860). Photograph by Jastrow.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus_Penelope_Louvre_CA860.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Returns to Penelope</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_01.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 01 · The Ordinary World</p>
+              <p class="credit__title">Penelope and Telemachus</p>
+              <p class="credit__artist">Hector Leroux (French, 1829–1900), before 1900. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Hector_Leroux--Penelope_and_Telemachus.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Penelope and Telemachus</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_02.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 02 · The Call to Adventure</p>
+              <p class="credit__title">The Embarkation of Ulysses</p>
+              <p class="credit__artist">Erastus Salisbury Field (American, 1805–1900), c. 1844. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:The_Embarkation_of_Ulysses_by_Erastus_Salisbury_Field.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Embarkation of Ulysses</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_03.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 03 · Refusal of the Call</p>
+              <p class="credit__title">Odysseus Fakes Insanity</p>
+              <p class="credit__artist">Unknown artist, early 17th century. Tapestry, Ptuj Ormož Regional Museum, Slovenia.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus_fakes_insanity_(Ptuj_Ormo%C5%BE_Regional_Museum).jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Fakes Insanity</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_04.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 04 · Meeting with the Mentor</p>
+              <p class="credit__title">Athena Appearing to Odysseus to Reveal the Island of Ithaca</p>
+              <p class="credit__artist">Giuseppe Bottani (Italian, 1717–1784), 18th century. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Athena_appearing_to_Odysseus_to_reveal_the_Island_of_Ithaca_by_Giuseppe_Bottani.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Athena Appearing to Odysseus to Reveal the Island of Ithaca</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_05.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 05 · Crossing the Threshold</p>
+              <p class="credit__title">The Ship of Ulysses between Scylla and Charybdis</p>
+              <p class="credit__artist">Adolf Hirémy-Hirschl (1860–1933), c. 1910. Photograph by Sailko, 2020.</p>
+              <p class="credit__meta"><span>CC BY 3.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Adolf_hir%C3%A9my-hirschl,_la_nave_di_ulisse_tra_scilla_e_cariddi,_1910_ca._(kunkel_fine_art,_monaco_di_b.).jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Ship of Ulysses between Scylla and Charybdis</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_06.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 06 · Belly of the Whale</p>
+              <p class="credit__title">Ulysses and Calypso</p>
+              <p class="credit__artist">Arnold Böcklin (Swiss, 1827–1901), 1882. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_008.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and Calypso</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_07.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 07 · Road of Trials</p>
+              <p class="credit__title">The Blinding of Polyphemus</p>
+              <p class="credit__artist">Alessandro Allori (Italian, 1535–1607), 1580. Fresco.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Alessandro_Allori_-_The_Blinding_of_Polyphemus.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Blinding of Polyphemus</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_08.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 08 · Meeting with the Goddess</p>
+              <p class="credit__title">Penelope at Her Loom</p>
+              <p class="credit__artist">Angelica Kauffmann (Swiss-Austrian, 1741–1807), 1764. Brighton Museum &amp; Art Gallery.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Angelica_Kauffmann_(1741-1807)_-_Penelope_at_Her_Loom_-_FAH1975.33_-_Brighton_Museum_%5E_Art_Gallery.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Penelope at Her Loom</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_09.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 09 · Woman as Temptress</p>
+              <p class="credit__title">Ulysses and the Sirens</p>
+              <p class="credit__artist">Herbert James Draper (English, 1867–1920), c. 1909. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Draper_Herbert_James_Ulysses_and_the_Sirens.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and the Sirens</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_10.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 10 · Atonement with the Father</p>
+              <p class="credit__title">Odysseus with the Aged Laertes</p>
+              <p class="credit__artist">Theodoor van Thulden (Flemish, 1606–1669). Engraving from <cite>Les Images ou Tableaux de Platte Peinture de Philostrate</cite>.</p>
+              <p class="credit__meta"><span>Free Art License</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus3.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus with the Aged Laertes</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_11.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 11 · Apotheosis</p>
+              <p class="credit__title">Odysseus at the Phaeacians’ Games</p>
+              <p class="credit__artist">Louis Petitot (French, 1794–1862), 1819; installed 1824. Château de Fontainebleau. Photograph by Daniel Villafruela, 2017.</p>
+              <p class="credit__meta"><span>CC BY-SA 4.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Fontainebleau-Ulysse-20170625.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus at the Phaeacians’ Games</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_12.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Panel 12 · The Ultimate Boon</p>
+              <p class="credit__title">Ulysses and Penelope</p>
+              <p class="credit__artist">Francesco Primaticcio (Italian, 1504–1570), c. 1560. Oil on canvas, Toledo Museum of Art.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Ulysses_and_Penelope.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and Penelope</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/panel_13.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Coda · Refusal of the Return</p>
+              <p class="credit__title">Odysseus Takes Leave of Calypso</p>
+              <p class="credit__artist">Friedrich Preller the Elder (German, 1804–1878), 1864. Bavarian State Painting Collections.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Friedrich_Preller_d._%C3%84._-_Odysseus_nimmt_Abschied_von_Kalypso_-_11545_-_Bavarian_State_Painting_Collections.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Takes Leave of Calypso</span></a></p>
+            </div>
+          </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p><span class="site-footer__name">The Odyssey</span> · A Hero’s Journey in Thirteen Panels · Story text from the supplied storyboard; artwork from Wikimedia Commons, credited above.</p>
+    <a class="site-footer__top" href="#top" data-edge-free>Back to the top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  var hero = document.querySelector('.hero');
+  function onScroll() { header.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - 80); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var links = [].slice.call(document.querySelectorAll('.site-nav__link'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.dataset.act; links.forEach(function (l) { var on = l.dataset.section === id; l.classList.toggle('is-current', on); if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    [].forEach.call(document.querySelectorAll('[data-act]'), function (t) { io.observe(t); });
+  }
+})();
+</script>
+<script type="module" src="assets/kit/motion/motion.js"></script>
+<script type="module" src="assets/kit/moments/moments.js"></script>
+</body>
+</html>
