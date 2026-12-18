@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Odyssey — A Hero’s Journey in Thirteen Panels</title>
-  <meta name="description" content="Homer’s Odyssey retold as a visual Hero’s Journey: thirteen storyboard panels, each paired with a real work of classical art from Wikimedia Commons.">
+  <title>The Odyssey — A Hero’s Journey in Seventeen Stages</title>
+  <meta name="description" content="Homer’s Odyssey retold as a visual Hero’s Journey: Joseph Campbell’s seventeen stages in storyboard panels, each paired with a real work of classical art and a quote from the Fagles translation.">
   <meta name="theme-color" content="#14100d">
-  <meta property="og:title" content="The Odyssey — A Hero’s Journey in Thirteen Panels">
-  <meta property="og:description" content="From the peace of Ithaca to the bed he built with his own hands: thirteen storyboard panels, told through classical paintings.">
+  <meta property="og:title" content="The Odyssey — A Hero’s Journey in Seventeen Stages">
+  <meta property="og:description" content="From the peace of Ithaca to the bed he built with his own hands: seventeen stages, told through classical paintings.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/hero_turner_1200.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100d'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23e58a52' text-anchor='middle'%3E%CE%A9%3C/text%3E%3C/svg%3E">
@@ -133,8 +133,8 @@ ul, ol { padding: 0; list-style: none; }
 .route li:not(:last-child)::after { content: ""; display: block; width: clamp(16px, 2vw, 32px); height: 1px; margin-inline: 10px; background: var(--line-strong); }
 
 /* ---------- panels: one screen each ---------- */
-.panel { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 28px) 56px; border-bottom: 1px solid var(--line); }
-.panel__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: 26px; align-items: start; }
+.panel { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 16px) 28px; border-bottom: 1px solid var(--line); }
+.panel__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: 18px; align-items: start; }
 .panel__head { grid-column: 8 / -1; grid-row: 1; }
 .panel__body { grid-column: 8 / -1; grid-row: 2; }
 .panel__art { grid-column: 1 / span 6; grid-row: 1 / span 2; }
@@ -143,30 +143,40 @@ ul, ol { padding: 0; list-style: none; }
 .panel--flip .panel__art { grid-column: 7 / -1; }
 .panel__head { align-self: end; }
 .panel__art { position: relative; align-self: center; display: flex; justify-content: center; }
-.panel__body { display: grid; gap: 26px; align-content: start; }
+.panel__body { display: grid; gap: 16px; align-content: start; }
 .panel__kicker { display: flex; align-items: baseline; gap: 14px; font-family: var(--font-label); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .panel__num { font-family: var(--font-display); font-size: 3.4rem; line-height: .8; letter-spacing: -.02em; color: var(--accent); }
-.panel__title { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 1.3rem + 2.6vw, 3.9rem); line-height: 1; letter-spacing: -.015em; }
+.panel__title { margin-top: 10px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.1rem, 1.3rem + 2.2vw, 3.4rem); line-height: 1; letter-spacing: -.015em; }
 .panel__place { margin-top: 10px; font-style: italic; font-size: 1.3rem; color: var(--muted); }
 
 .plate { display: block; width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 120px); aspect-ratio: var(--ar); overflow: hidden; background: color-mix(in oklab, var(--ink) 8%, var(--bg)); box-shadow: 0 30px 60px -36px rgba(0,0,0,.7); }
 .plate img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--m-image, 600ms) var(--ease); }
 @media (hover: hover) and (pointer: fine) { .plate:hover img { scale: 1.025; } }
-.panel--tall .plate { height: calc(100svh - var(--header-h) - 120px); max-height: 760px; }
+.panel--tall .plate { height: calc(100svh - var(--header-h) - 80px); max-height: 780px; }
 .panel:not(.panel--tall) .plate { width: 100%; }
 
-.dialogue { display: grid; gap: 16px; padding-left: 20px; border-left: 2px solid var(--accent); }
+.dialogue { display: grid; gap: 12px; padding-left: 20px; border-left: 2px solid var(--accent); }
 .speaker { display: block; font-family: var(--font-label); font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.line { margin-top: 3px; font-style: italic; font-size: clamp(1.3rem, 1.05rem + .6vw, 1.7rem); line-height: 1.22; }
+.line { margin-top: 2px; font-style: italic; font-size: clamp(1.25rem, 1.05rem + .5vw, 1.55rem); line-height: 1.22; }
 .line--sfx { font-style: normal; font-family: var(--font-display); letter-spacing: .04em; color: var(--accent); }
 .line--plain { font-style: normal; }
 .direction { margin-right: .4em; font-style: normal; font-family: var(--font-label); font-size: .55em; font-weight: 600; letter-spacing: .14em; vertical-align: .25em; color: var(--muted); }
-.panel__notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.evidence { margin: 0; padding: 12px 16px; background: color-mix(in oklab, var(--ink) 6%, var(--bg)); border: 1px solid var(--line); }
+.evidence .label { color: var(--accent); margin-bottom: 4px; }
+.evidence blockquote { margin: 0; }
+.evidence p { font-size: .98rem; line-height: 1.45; }
+.evidence cite { font-style: normal; font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.works-cited { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.works-cited__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1; margin-bottom: 20px; }
+.works-cited__entry { max-width: 70ch; padding-left: 2.2em; text-indent: -2.2em; font-size: 1.05rem; line-height: 1.6; }
+.works-cited__entry + .works-cited__entry { margin-top: 6px; }
+.works-cited__note { margin-top: 16px; max-width: 70ch; font-size: .95rem; color: var(--muted); }
+.panel__notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .panel__notes .label { color: var(--muted); margin-bottom: 6px; }
 .scene ul { display: grid; gap: 2px; }
 .scene li { position: relative; padding-left: 18px; font-size: 1rem; line-height: 1.45; color: var(--muted); }
 .scene li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
-.caption p { font-size: 1.02rem; line-height: 1.55; }
+.caption p { font-size: .98rem; line-height: 1.5; }
 
 .panel--coda .panel__art { flex-direction: column; align-items: center; }
 .plate-wrap { position: relative; display: block; max-width: 100%; }
@@ -271,18 +281,18 @@ ul, ol { padding: 0; list-style: none; }
   <section class="hero" data-enter aria-labelledby="hero-title">
     <img class="hero__bg" src="assets/images/hero_turner.jpg" srcset="assets/images/hero_turner_1200.jpg 1200w, assets/images/hero_turner_1600.jpg 1600w, assets/images/hero_turner.jpg 2000w" sizes="100vw" alt="Turner’s painting of Odysseus’ golden galley rowing out of the Cyclops’ bay at sunrise, its sails and banners lit, the blinded giant a shape in the smoke above the cliffs." width="2000" height="1301" fetchpriority="high" decoding="async">
     <div class="wrap hero__content">
-      <p class="hero__kicker">A Hero’s Journey in thirteen panels</p>
+      <p class="hero__kicker">A Hero’s Journey in seventeen stages</p>
       <h1 class="hero__title" id="hero-title">The Odyssey</h1>
       <p class="hero__byline">By Noah Muziri</p>
       <p class="hero__mla" aria-label="MLA heading">Noah Muziri<br>Mrs. Cook<br>English 9 Lit Honors<br>18 December 2026</p>
       <div class="hero__foot">
-        <p class="hero__lead">A king leaves home for war, loses ten years at Troy and ten more at sea, and returns at last to the wife and son he left behind. Homer’s epic, retold through the twelve stages of the Hero’s Journey—and one deliberate exception.</p>
+        <p class="hero__lead">A king leaves home for war, loses ten years at Troy and ten more at sea, and returns at last to the wife and son he left behind. Homer’s epic, retold through all seventeen stages of Joseph Campbell’s Hero’s Journey.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#act-departure">Begin the journey</a>
           <a class="btn btn--secondary" href="#credits">See the artwork credits</a>
         </div>
         <dl class="hero__facts">
-          <div><dt>Panels</dt><dd>13</dd></div>
+          <div><dt>Stages</dt><dd>17</dd></div>
           <div><dt>Acts</dt><dd>3</dd></div>
           <div><dt>Years away</dt><dd>20</dd></div>
           <div class="hero__greek"><dt>In Greek</dt><dd lang="el">ΟΔΥΣΣΕΙΑ</dd></div>
@@ -296,7 +306,7 @@ ul, ol { padding: 0; list-style: none; }
       <p class="label">The shape of the story</p>
       <h2 class="prologue__title" id="prologue-title">Twenty years. <em>Three acts.</em> One way home.</h2>
       <div data-moment="word-highlight">
-        <p class="prologue__statement">Odysseus’ voyage home is the founding story of the <strong>Hero’s Journey.</strong> These thirteen panels follow its stages—departure, initiation, and return—pairing each scene from Homer’s epic with an existing work of classical art.</p>
+        <p class="prologue__statement">Odysseus’ voyage home is the founding story of the <strong>Hero’s Journey.</strong> These panels follow Campbell’s seventeen stages—departure, initiation, and return—pairing each scene from Homer’s epic with an existing work of classical art.</p>
       </div>
       <nav class="act-cards" aria-label="Jump to an act">
           <a class="act-card card" href="#act-departure">
@@ -304,8 +314,8 @@ ul, ol { padding: 0; list-style: none; }
             <span class="act-card__body">
               <span class="act-card__n" aria-hidden="true">I</span>
               <span class="act-card__name">Departure</span>
-              <span class="act-card__range">Panels 01–05</span>
-              <span class="act-card__desc">Ithaca, the call to war, and the point of no return.</span>
+              <span class="act-card__range">Stages 1–4</span>
+              <span class="act-card__desc">Ithaca, the call to war, Athena’s aid, and the point of no return.</span>
             </span>
           </a>
           <a class="act-card card" href="#act-initiation">
@@ -313,17 +323,17 @@ ul, ol { padding: 0; list-style: none; }
             <span class="act-card__body">
               <span class="act-card__n" aria-hidden="true">II</span>
               <span class="act-card__name">Initiation</span>
-              <span class="act-card__range">Panels 06–11</span>
-              <span class="act-card__desc">Islands, monsters, gods, and the long lesson of restraint.</span>
+              <span class="act-card__range">Stages 5–11</span>
+              <span class="act-card__desc">Islands, monsters, gods, and the prize of homecoming.</span>
             </span>
           </a>
           <a class="act-card card" href="#act-return">
-            <span class="act-card__media"><img src="assets/images/thumbs/panel_12.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+            <span class="act-card__media"><img src="assets/images/thumbs/stage_16_suitors.jpg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
             <span class="act-card__body">
               <span class="act-card__n" aria-hidden="true">III</span>
               <span class="act-card__name">Return</span>
-              <span class="act-card__range">Panel 12 + Coda</span>
-              <span class="act-card__desc">The bed, the scar, and what is worth protecting.</span>
+              <span class="act-card__range">Stages 12–17</span>
+              <span class="act-card__desc">The long way back, the bow, and peace at last.</span>
             </span>
           </a>
       </nav>
@@ -335,11 +345,11 @@ ul, ol { padding: 0; list-style: none; }
         <div class="act__art"><img src="assets/images/act_1_mykonos.jpg" srcset="assets/images/sm/act_1_mykonos.jpg 760w, assets/images/act_1_mykonos.jpg 1300w" sizes="(max-width: 900px) 92vw, 55vw" alt="Relief on a clay storage jar from Mykonos: the wooden horse on wheels, Greek warriors’ faces showing through hatches in its side, soldiers with round shields around it." width="1400" height="1050" loading="lazy" decoding="async"></div>
         <div class="act__copy">
           <p class="act__numeral" aria-hidden="true">I</p>
-          <p class="label">Act One · Panels 01–05</p>
+          <p class="label">Act One · Stages 1–4</p>
           <h2 class="act__title" id="act-departure-title">Departure</h2>
           <p class="act__tagline">The known world, the call that breaks it, and the step from which there is no return.</p>
-          <ol class="route" aria-label="Where this act goes"><li>Ithaca</li><li>The call</li><li>The threshold</li></ol>
-          <ol class="act__index" aria-label="Panels in Act One"><li><a href="#panel-01"><span>01</span>The Ordinary World</a></li><li><a href="#panel-02"><span>02</span>The Call to Adventure</a></li><li><a href="#panel-03"><span>03</span>Refusal of the Call</a></li><li><a href="#panel-04"><span>04</span>Meeting with the Mentor</a></li><li><a href="#panel-05"><span>05</span>Crossing the Threshold</a></li></ol>
+          <ol class="route" aria-label="Where this act goes"><li>Ithaca</li><li>The call</li><li>Athena</li><li>The threshold</li></ol>
+          <ol class="act__index" aria-label="Panels in Act One"><li><a href="#panel-01"><span>00</span>The Ordinary World</a></li><li><a href="#panel-02"><span>01</span>The Call to Adventure</a></li><li><a href="#panel-03"><span>02</span>Refusal of the Call</a></li><li><a href="#panel-04"><span>03</span>Supernatural Aid</a></li><li><a href="#panel-05"><span>04</span>Crossing the First Threshold</a></li></ol>
         </div>
       </div>
   </section>
@@ -347,7 +357,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--departure" id="panel-01" data-act="act-departure" aria-labelledby="panel-01-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">01</span><span>Stage 1 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">00</span><span>Before the journey</span></p>
           <h3 class="panel__title" id="panel-01-title">The Ordinary World</h3>
           <p class="panel__place">Ithaca</p>
         </header>
@@ -360,6 +370,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="dialogue">
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Life is good. I am king.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book IX</figcaption>
+            <blockquote><p>“Sunny Ithaca is my home. Atop her stands our seamark, / Mount Neriton’s leafy ridges shimmering in the wind.” <cite>(Homer 137)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -377,9 +391,9 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--departure panel--flip" id="panel-02" data-act="act-departure" aria-labelledby="panel-02-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">02</span><span>Stage 2 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">01</span><span>Stage 1 of 17</span></p>
           <h3 class="panel__title" id="panel-02-title">The Call to Adventure</h3>
-          <p class="panel__place">A Messenger Arrives</p>
+          <p class="panel__place">Agamemnon Arrives</p>
         </header>
         <div class="panel__art">
           <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:The_Embarkation_of_Ulysses_by_Erastus_Salisbury_Field.jpg" target="_blank" rel="noopener" style="--ar: 1280 / 848" aria-label="The Embarkation of Ulysses: open the artwork on Wikimedia Commons">
@@ -388,17 +402,21 @@ ul, ol { padding: 0; list-style: none; }
         </div>
         <div class="panel__body">
           <div class="dialogue">
-          <div class="speech"><span class="speaker">Herald</span><p class="line">“THE TROJANS HAVE TAKEN HELEN. ALL GREEK KINGS MUST FIGHT!”</p></div>
+          <div class="speech"><span class="speaker">Agamemnon</span><p class="line">“THE TROJANS HAVE TAKEN HELEN. ALL GREEK KINGS MUST FIGHT!”</p></div>
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“But... my family...”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXIV · Agamemnon’s ghost</figcaption>
+            <blockquote><p>“Don’t you recall the day I came to visit / your house in Ithaca—King Menelaus came too— / to urge Odysseus to sail with us in the ships / on our campaign to Troy?” <cite>(Homer 397)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>Agamemnon’s herald stands at the palace door.</li><li>He unrolls a scroll sealed with wax.</li></ul>
+              <ul><li>Agamemnon and Menelaus arrive at the palace door.</li><li>Agamemnon unrolls a scroll sealed with wax.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>A messenger arrives from Agamemnon: the Greek armies need Odysseus for the Trojan War. As a king and commander, he cannot refuse. The war drags him away from home and begins his twenty-year journey.</p>
+              <p>Agamemnon and his brother Menelaus come to Ithaca themselves: the Greek armies need Odysseus for the Trojan War. As a king and commander, he cannot refuse. The war drags him away from home and begins his twenty-year journey.</p>
             </div>
           </div>
         </div>
@@ -408,7 +426,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--departure panel--tall" id="panel-03" data-act="act-departure" aria-labelledby="panel-03-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">03</span><span>Stage 3 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">02</span><span>Stage 2 of 17</span></p>
           <h3 class="panel__title" id="panel-03-title">Refusal of the Call</h3>
           <p class="panel__place">The Madness Trick</p>
         </header>
@@ -422,6 +440,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“HAHAHA! I AM CRAZY! I CANNOT GO TO WAR!”</p></div>
           <div class="speech"><span class="speaker">Messenger</span><p class="line">“Nice try, king. The trick is exposed.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXIV · Agamemnon’s ghost</figcaption>
+            <blockquote><p>“That’s how hard it was to bring him round, / Odysseus, raider of cities.” <cite>(Homer 397)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -429,7 +451,7 @@ ul, ol { padding: 0; list-style: none; }
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>Odysseus tries to dodge the draft by pretending to be insane—plowing a field and sowing salt. But his trick is spotted and exposed. Forced onto the ships, he leaves Ithaca against his will.</p>
+              <p>Odysseus tries to dodge the draft by pretending to be insane—plowing a field and sowing salt. But his trick is spotted and exposed, and he is forced onto the ships. The madness trick comes from later Greek myth, not Homer, but the <cite>Odyssey</cite> confirms how unwilling he was: Agamemnon’s ghost remembers how hard he was to win over.</p>
             </div>
           </div>
         </div>
@@ -439,8 +461,8 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--departure panel--flip" id="panel-04" data-act="act-departure" aria-labelledby="panel-04-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">04</span><span>Stage 4 of 12</span></p>
-          <h3 class="panel__title" id="panel-04-title">Meeting with the Mentor</h3>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">03</span><span>Stage 3 of 17</span></p>
+          <h3 class="panel__title" id="panel-04-title">Supernatural Aid</h3>
           <p class="panel__place">Athena Appears</p>
         </header>
         <div class="panel__art">
@@ -453,6 +475,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Athena</span><p class="line">“Your mind is your weapon. Use it, and you will win.”</p></div>
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Wisdom wins wars.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XIII · Athena</figcaption>
+            <blockquote><p>“Pallas Athena, daughter of Zeus—who always / stands beside you, shields you in every exploit” <cite>(Homer 221)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -460,7 +486,7 @@ ul, ol { padding: 0; list-style: none; }
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>Enter Athena, goddess of wisdom. She is Odysseus’ guide from start to finish—helping him build the Trojan Horse, pleading with Zeus, and appearing in disguise to advise him. Her gift is cunning: the hero’s greatest weapon.</p>
+              <p>Enter Athena, goddess of wisdom. She is Odysseus’ guide from start to finish—inspiring the Trojan Horse, pleading with Zeus, and appearing in disguise to advise him. Her gift is cunning: the hero’s greatest weapon. (In the 12-stage version, this is the Meeting with the Mentor.)</p>
             </div>
           </div>
         </div>
@@ -470,8 +496,8 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--departure panel--tall" id="panel-05" data-act="act-departure" aria-labelledby="panel-05-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">05</span><span>Stage 5 of 12</span></p>
-          <h3 class="panel__title" id="panel-05-title">Crossing the Threshold</h3>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">04</span><span>Stage 4 of 17</span></p>
+          <h3 class="panel__title" id="panel-05-title">Crossing the First Threshold</h3>
           <p class="panel__place">Sailing Away</p>
         </header>
         <div class="panel__art">
@@ -484,6 +510,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“We’re not in Ithaca anymore.”</p></div>
           <div class="speech"><span class="speaker">Sound effect</span><p class="line line--sfx">CRACK! THUNDER!</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book IX</figcaption>
+            <blockquote><p>“Now Zeus who masses the stormclouds hit the fleet / with the North Wind— / a howling, demonic gale” <cite>(Homer 138)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -491,7 +521,7 @@ ul, ol { padding: 0; list-style: none; }
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>Odysseus sails away from Troy—the point of no return. He leaves the known world of battle and enters a strange world of monsters, gods, and unknown islands. A storm immediately hits: the adventure has begun.</p>
+              <p>Odysseus sails away from Troy—the point of no return. After raiding the Cicones at Ismarus, he leaves the known world of battle and enters a strange world of monsters, gods, and unknown islands. Zeus sends a storm almost at once: the adventure has begun.</p>
             </div>
           </div>
         </div>
@@ -503,11 +533,11 @@ ul, ol { padding: 0; list-style: none; }
         <div class="act__art"><img src="assets/images/act_2_sirens.jpg" srcset="assets/images/sm/act_2_sirens.jpg 723w, assets/images/act_2_sirens.jpg 1333w" sizes="(max-width: 900px) 92vw, 55vw" alt="A black-glazed Greek jar painted in orange: Odysseus bound to the mast of his ship while bird-bodied Sirens circle above the rowers." width="1333" height="1400" loading="lazy" decoding="async"></div>
         <div class="act__copy">
           <p class="act__numeral" aria-hidden="true">II</p>
-          <p class="label">Act Two · Panels 06–11</p>
+          <p class="label">Act Two · Stages 5–11</p>
           <h2 class="act__title" id="act-initiation-title">Initiation</h2>
           <p class="act__tagline">Islands, monsters, gods, and the long ordeal of learning restraint.</p>
-          <ol class="route" aria-label="Where this act goes"><li>Calypso</li><li>The Cyclops</li><li>The Sirens</li><li>The orchard</li></ol>
-          <ol class="act__index" aria-label="Panels in Act Two"><li><a href="#panel-06"><span>06</span>Belly of the Whale</a></li><li><a href="#panel-07"><span>07</span>Road of Trials</a></li><li><a href="#panel-08"><span>08</span>Meeting with the Goddess</a></li><li><a href="#panel-09"><span>09</span>Woman as Temptress</a></li><li><a href="#panel-10"><span>10</span>Atonement with the Father</a></li><li><a href="#panel-11"><span>11</span>Apotheosis</a></li></ol>
+          <ol class="route" aria-label="Where this act goes"><li>Calypso</li><li>The Cyclops</li><li>The Sirens</li><li>Phaeacia</li><li>The bed</li></ol>
+          <ol class="act__index" aria-label="Panels in Act Two"><li><a href="#panel-06"><span>05</span>Belly of the Whale</a></li><li><a href="#panel-07"><span>06</span>Road of Trials</a></li><li><a href="#panel-08"><span>07</span>Meeting with the Goddess</a></li><li><a href="#panel-09"><span>08</span>Woman as Temptress</a></li><li><a href="#panel-10"><span>09</span>Atonement with the Father</a></li><li><a href="#panel-11"><span>10</span>Apotheosis</a></li><li><a href="#panel-12"><span>11</span>The Ultimate Boon</a></li></ol>
         </div>
       </div>
   </section>
@@ -515,7 +545,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation panel--flip" id="panel-06" data-act="act-initiation" aria-labelledby="panel-06-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">06</span><span>Stage 6 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">05</span><span>Stage 5 of 17</span></p>
           <h3 class="panel__title" id="panel-06-title">Belly of the Whale</h3>
           <p class="panel__place">Calypso’s Island</p>
         </header>
@@ -529,6 +559,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Calypso</span><p class="line">“Stay with me forever. I offer you immortality.”</p></div>
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“I choose home.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book I</figcaption>
+            <blockquote><p>“Calypso, / the bewitching nymph, the lustrous goddess, held him back, / deep in her arching caverns, craving him for a husband.” <cite>(Homer 3)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -546,7 +580,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation" id="panel-07" data-act="act-initiation" aria-labelledby="panel-07-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">07</span><span>Stage 7 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">06</span><span>Stage 6 of 17</span></p>
           <h3 class="panel__title" id="panel-07-title">Road of Trials</h3>
           <p class="panel__place">The Cyclops</p>
         </header>
@@ -560,10 +594,14 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“My name is NOBODY!”</p></div>
           <div class="speech"><span class="speaker">Cyclops</span><p class="line">“ONE EYE... MY EYE!”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book IX · Odysseus to the Cyclops</figcaption>
+            <blockquote><p>“Nobody—that’s my name. Nobody— / so my mother and father call me, all my friends.” <cite>(Homer 148)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>A huge one-eyed giant roars.</li><li>Odysseus holds a sharpened olive stake.</li><li>The crew hides behind sheep.</li></ul>
+              <ul><li>A huge one-eyed giant roars.</li><li>Odysseus holds a sharpened olive stake.</li><li>His men will escape clinging beneath the giant’s rams.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
@@ -577,7 +615,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation panel--flip panel--tall" id="panel-08" data-act="act-initiation" aria-labelledby="panel-08-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">08</span><span>Stage 8 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">07</span><span>Stage 7 of 17</span></p>
           <h3 class="panel__title" id="panel-08-title">Meeting with the Goddess</h3>
           <p class="panel__place">Loyalty to Penelope</p>
         </header>
@@ -591,6 +629,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Penelope...”</p></div>
           <div class="speech"><span class="speaker">Caption box</span><p class="line">“His true love waits at home.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book V · Odysseus to Calypso</figcaption>
+            <blockquote><p>“Nevertheless I long—I pine, all my days— / to travel home and see the dawn of my return.” <cite>(Homer 84)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -598,7 +640,7 @@ ul, ol { padding: 0; list-style: none; }
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>Circe and Calypso offer Odysseus goddess-like love and desire—but he keeps his distance. His true “unconditional love” is loyalty to Penelope. He rejects Calypso’s immortality because mortal family love outweighs divine temptation.</p>
+              <p>Circe and Calypso offer Odysseus goddess-like love and desire—Calypso even offers to make him immortal. Yet his heart stays with Penelope: his true unconditional love is loyalty to his mortal wife. He rejects Calypso’s immortality because mortal family love outweighs divine temptation.</p>
             </div>
           </div>
         </div>
@@ -608,7 +650,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation" id="panel-09" data-act="act-initiation" aria-labelledby="panel-09-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">09</span><span>Stage 9 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">08</span><span>Stage 8 of 17</span></p>
           <h3 class="panel__title" id="panel-09-title">Woman as Temptress</h3>
           <p class="panel__place">The Sirens</p>
         </header>
@@ -622,6 +664,10 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Sirens</span><p class="line">“Come to us... forget home...”</p></div>
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“DON’T LISTEN!”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XII · The Sirens</figcaption>
+            <blockquote><p>“Never has any sailor passed our shores in his black craft / until he has heard the honeyed voices pouring from our lips” <cite>(Homer 202)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
@@ -639,7 +685,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation panel--flip" id="panel-10" data-act="act-initiation" aria-labelledby="panel-10-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">10</span><span>Stage 10 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">09</span><span>Stage 9 of 17</span></p>
           <h3 class="panel__title" id="panel-10-title">Atonement with the Father</h3>
           <p class="panel__place">The Orchard</p>
         </header>
@@ -653,14 +699,18 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Father... it’s me.”</p></div>
           <div class="speech"><span class="speaker">Laertes</span><p class="line"><span class="direction">[WEEPS]</span>“My son!”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXIV · Odysseus</figcaption>
+            <blockquote><p>“Father—I am your son—myself, the man you’re seeking, / home after twenty years, on native ground at last!” <cite>(Homer 403)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>Old Laertes works in his orchard.</li><li>Odysseus, disguised as a beggar, rolls up his sleeve.</li><li>He shows the boar-tusk scar on his leg.</li></ul>
+              <ul><li>Old Laertes, in patched and filthy rags, digs in his orchard.</li><li>Odysseus first pretends to be a stranger from a far-off land.</li><li>He shows the boar-tusk scar on his leg.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>Home at last, Odysseus disguises himself as a beggar and tests his father Laertes. In the orchard he reveals the boar-tusk scar on his leg—proof of identity. Father and son weep in recognition as the proud warrior returns as a humble beggar.</p>
+              <p>After defeating the suitors, Odysseus finds his father Laertes working alone in the orchard and tests him by pretending to be a stranger. When the old man breaks down in grief, Odysseus reveals himself and proves it with the boar-tusk scar and the fruit trees Laertes gave him as a boy. Father and son weep in recognition, and the family line is restored.</p>
             </div>
           </div>
         </div>
@@ -670,7 +720,7 @@ ul, ol { padding: 0; list-style: none; }
     <section class="panel act--initiation panel--tall" id="panel-11" data-act="act-initiation" aria-labelledby="panel-11-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">11</span><span>Stage 11 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">10</span><span>Stage 10 of 17</span></p>
           <h3 class="panel__title" id="panel-11-title">Apotheosis</h3>
           <p class="panel__place">The Discus Throw</p>
         </header>
@@ -681,41 +731,31 @@ ul, ol { padding: 0; list-style: none; }
         </div>
         <div class="panel__body">
           <div class="dialogue">
-          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“When necessary.”</p></div>
-          <div class="speech"><span class="speaker">Crowd</span><p class="line">“WHOA!!!”</p></div>
+          <div class="speech"><span class="speaker">Athena, in disguise</span><p class="line">“No one can touch you, much less beat your distance!”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Now go match that, you young pups!”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book VI · Nausicaa</figcaption>
+            <blockquote><p>“now he seems like a god who rules the skies up there!” <cite>(Homer 101)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>Odysseus stands in a stadium.</li><li>He throws a bronze discus far into the sky.</li><li>The crowd gasps in amazement.</li></ul>
+              <ul><li>Odysseus stands at the Phaeacian games.</li><li>He hurls a huge discus far past every mark.</li><li>The crowd gasps in amazement.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>At the Phaeacian court, Odysseus throws the discus far beyond everyone else. But he no longer boasts—he says calmly he “only surpasses others when necessary.” Restraint and confidence mark his transformation into a mature king.</p>
+              <p>Among the Phaeacians, Athena pours a godlike splendor over Odysseus, and the shipwrecked stranger now looks like a god. Taunted by a young athlete, he hurls the discus far beyond every mark. He still can’t resist a boast, which shows his change from proud warrior into wise king is not finished yet.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-  <section class="act-open act--return" id="act-return" data-act="act-return" aria-labelledby="act-return-title">
-      <div class="wrap act__grid">
-        <div class="act__art"><img src="assets/images/act_3_relief.jpg" srcset="assets/images/sm/act_3_relief.jpg 645w, assets/images/act_3_relief.jpg 1188w" sizes="(max-width: 900px) 92vw, 55vw" alt="A small terracotta relief: Penelope sits mourning, head bowed, as Odysseus, disguised as a ragged beggar, stands before her." width="1188" height="1400" loading="lazy" decoding="async"></div>
-        <div class="act__copy">
-          <p class="act__numeral" aria-hidden="true">III</p>
-          <p class="label">Act Three · Panel 12 + Coda</p>
-          <h2 class="act__title" id="act-return-title">Return</h2>
-          <p class="act__tagline">The bed, the scar, and the hard-won knowledge of what is worth protecting.</p>
-          <ol class="route" aria-label="Where this act goes"><li>The discus</li><li>The bed</li><li>The road home</li></ol>
-          <ol class="act__index" aria-label="Panels in Act Three"><li><a href="#panel-12"><span>12</span>The Ultimate Boon</a></li><li><a href="#coda"><span>Coda</span>Refusal of the Return</a></li></ol>
-        </div>
-      </div>
-  </section>
-
-    <section class="panel act--return panel--flip" id="panel-12" data-act="act-return" aria-labelledby="panel-12-title">
+    <section class="panel act--initiation panel--flip" id="panel-12" data-act="act-initiation" aria-labelledby="panel-12-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">12</span><span>Stage 12 of 12</span></p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">11</span><span>Stage 11 of 17</span></p>
           <h3 class="panel__title" id="panel-12-title">The Ultimate Boon</h3>
           <p class="panel__place">Reunion at Last</p>
         </header>
@@ -729,10 +769,14 @@ ul, ol { padding: 0; list-style: none; }
           <div class="speech"><span class="speaker">Penelope</span><p class="line">“Welcome home.”</p></div>
           <div class="speech"><span class="speaker">Odysseus</span><p class="line"><span class="direction">[SMILES]</span>“I’m home.”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXIII · Odysseus, describing the bed</figcaption>
+            <blockquote><p>“I know, I built it myself—no one else …” <cite>(Homer 386)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>Odysseus embraces Penelope.</li><li>Telemachus stands beside them.</li><li>The great bed they built together is in the background.</li><li>Sunrise over Ithaca.</li></ul>
+              <ul><li>Odysseus embraces Penelope.</li><li>Telemachus stands beside them.</li><li>The great bed Odysseus built around an olive tree is in the background.</li><li>Sunrise over Ithaca.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
@@ -743,32 +787,224 @@ ul, ol { padding: 0; list-style: none; }
       </div>
     </section>
 
-    <section class="panel act--return panel--coda panel--tall" id="coda" data-act="act-return" aria-labelledby="coda-title">
+  <section class="act-open act--return" id="act-return" data-act="act-return" aria-labelledby="act-return-title">
+      <div class="wrap act__grid">
+        <div class="act__art"><img src="assets/images/act_3_relief.jpg" srcset="assets/images/sm/act_3_relief.jpg 645w, assets/images/act_3_relief.jpg 1188w" sizes="(max-width: 900px) 92vw, 55vw" alt="A small terracotta relief: Penelope sits mourning, head bowed, as Odysseus, disguised as a ragged beggar, stands before her." width="1188" height="1400" loading="lazy" decoding="async"></div>
+        <div class="act__copy">
+          <p class="act__numeral" aria-hidden="true">III</p>
+          <p class="label">Act Three · Stages 12–17</p>
+          <h2 class="act__title" id="act-return-title">Return</h2>
+          <p class="act__tagline">A year lost to comfort, a raft, a rescue, a beggar’s disguise, and a kingdom won back in peace.</p>
+          <ol class="route" aria-label="Where this act goes"><li>Circe’s island</li><li>Phaeacia</li><li>Ithaca</li></ol>
+          <ol class="act__index" aria-label="Panels in Act Three"><li><a href="#panel-12b"><span>12</span>Refusal of the Return</a></li><li><a href="#panel-13"><span>13</span>Magic Flight</a></li><li><a href="#panel-14"><span>14</span>Rescue from Without</a></li><li><a href="#panel-15"><span>15</span>Crossing the Return Threshold</a></li><li><a href="#panel-16"><span>16</span>Master of Two Worlds</a></li><li><a href="#panel-17"><span>17</span>Freedom to Live</a></li></ol>
+        </div>
+      </div>
+  </section>
+
+    <section class="panel act--return panel--tall" id="panel-12b" data-act="act-return" aria-labelledby="panel-12b-title">
       <div class="wrap panel__grid">
         <header class="panel__head">
-          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">✕</span><span>Coda · after stage 12</span></p>
-          <h3 class="panel__title" id="coda-title">Refusal of the Return</h3>
-          <p class="panel__place">Not Applicable</p>
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">12</span><span>Stage 12 of 17</span></p>
+          <h3 class="panel__title" id="panel-12b-title">Refusal of the Return</h3>
+          <p class="panel__place">A Year with Circe</p>
         </header>
         <div class="panel__art">
-          <div class="plate-wrap"><a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Friedrich_Preller_d._%C3%84._-_Odysseus_nimmt_Abschied_von_Kalypso_-_11545_-_Bavarian_State_Painting_Collections.jpg" target="_blank" rel="noopener" style="--ar: 600 / 998" aria-label="Odysseus Takes Leave of Calypso: open the artwork on Wikimedia Commons">
-            <img src="assets/images/panel_13.jpg" srcset="assets/images/sm/panel_13.jpg 457w, assets/images/panel_13.jpg 600w" sizes="(max-width: 900px) 92vw, 50vw" alt="On a rocky shore beneath pine trees, Odysseus sits with his head resting on his hand as the nymph Calypso gestures toward the sea and his waiting sailboat." width="600" height="998" loading="lazy" decoding="async">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Circe_Offering_the_Cup_to_Odysseus.jpg" target="_blank" rel="noopener" style="--ar: 800 / 1344" aria-label="Circe Offering the Cup to Ulysses: open the artwork on Wikimedia Commons">
+            <img src="assets/images/stage_12_circe.jpg" srcset="assets/images/sm/stage_12_circe.jpg 452w, assets/images/stage_12_circe.jpg 800w" sizes="(max-width: 900px) 92vw, 50vw" alt="Circe sits on a throne in a sheer blue gown, raising a cup in one hand and a wand in the other; in the round mirror behind her, Odysseus approaches warily." width="800" height="1344" loading="lazy" decoding="async">
           </a>
-          <p class="stamp" aria-hidden="true"><strong>N/A</strong><span>for a good reason</span></p></div>
         </div>
         <div class="panel__body">
           <div class="dialogue">
-          <div class="speech"><span class="speaker">The verdict</span><p class="line">“N/A — but for a good reason.”</p></div>
-          <div class="speech"><span class="speaker">The point</span><p class="line line--plain">He is the driving force of his own return.</p></div>
+          <div class="speech"><span class="speaker">His crew</span><p class="line">“Captain, this is madness!”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“...Has it really been a year?”</p></div>
           </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book X · Odysseus</figcaption>
+            <blockquote><p>“And there we sat at ease, / day in, day out, till a year had run its course, / feasting on sides of meat and drafts of heady wine” <cite>(Homer 170)</cite></p></blockquote>
+          </figure>
           <div class="panel__notes">
             <div class="scene">
               <span class="label">The scene</span>
-              <ul><li>Odysseus pushes away Calypso’s cup.</li><li>He points firmly toward Ithaca.</li><li>A giant red X over “STAY FOREVER?”</li></ul>
+              <ul><li>Odysseus and his crew feast in Circe’s halls.</li><li>A whole year of meat and wine slips by.</li><li>His men finally pull him aside.</li></ul>
             </div>
             <div class="caption">
               <span class="label">Caption</span>
-              <p>In the 17-stage version, this stage does not apply to Odysseus. He does not refuse to return—he actively rejects Calypso’s immortality and chooses home. This proves his heroic willpower: he is the driving force of his own return.</p>
+              <p>After Circe frees his men, Odysseus stays on her island for a whole year, feasting and resting instead of sailing home. It is his own crew who have to remind him of Ithaca. This is his refusal of the return: for once, the comfort of the special world holds the hero back.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return panel--flip panel--tall" id="panel-13" data-act="act-return" aria-labelledby="panel-13-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">13</span><span>Stage 13 of 17</span></p>
+          <h3 class="panel__title" id="panel-13-title">Magic Flight</h3>
+          <p class="panel__place">Leaving Calypso</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Friedrich_Preller_d._%C3%84._-_Odysseus_nimmt_Abschied_von_Kalypso_-_11545_-_Bavarian_State_Painting_Collections.jpg" target="_blank" rel="noopener" style="--ar: 600 / 998" aria-label="Odysseus Takes Leave of Calypso: open the artwork on Wikimedia Commons">
+            <img src="assets/images/panel_13.jpg" srcset="assets/images/sm/panel_13.jpg 457w, assets/images/panel_13.jpg 600w" sizes="(max-width: 900px) 92vw, 50vw" alt="On a rocky shore beneath pine trees, Odysseus sits with his head resting on his hand as the nymph Calypso gestures toward the sea and his waiting sailboat." width="600" height="998" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Calypso</span><p class="line">“Good luck to you, even so. Farewell!”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Ithaca, at last.”</p></div>
+          </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book V</figcaption>
+            <blockquote><p>“and summoned a wind to bear him onward, fair and warm. / The wind lifting his spirits high, royal Odysseus / spread sail” <cite>(Homer 85)</cite></p></blockquote>
+          </figure>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Calypso leads Odysseus to the tall trees by the shore.</li><li>He builds a raft in four days.</li><li>On the fifth, she sends him off with a warm wind.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Zeus sends Hermes to order Calypso to let Odysseus go, so the goddess helps him build a raft and launches him with wine, food, and a magic wind. He escapes the island that held him for seven years. But Poseidon spots him at sea and smashes the raft, so the flight home is as dangerous as the journey out.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return" id="panel-14" data-act="act-return" aria-labelledby="panel-14-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">14</span><span>Stage 14 of 17</span></p>
+          <h3 class="panel__title" id="panel-14-title">Rescue from Without</h3>
+          <p class="panel__place">Ino and Nausicaa</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Baader,_Ulysse_et_Nausicaa,_1867.jpg" target="_blank" rel="noopener" style="--ar: 1440 / 670" aria-label="Ulysse et Nausicaa: open the artwork on Wikimedia Commons">
+            <img src="assets/images/stage_14_nausicaa.jpg" srcset="assets/images/sm/stage_14_nausicaa.jpg 760w, assets/images/stage_14_nausicaa.jpg 1440w" sizes="(max-width: 900px) 92vw, 50vw" alt="On a rocky shore by a blue inlet, Princess Nausicaa and her maids draw back behind a boulder as the shipwrecked Odysseus steps toward them." width="1440" height="670" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Ino</span><p class="line">“But he can’t destroy you, not for all his anger.”</p></div>
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Here I am at your mercy, princess—”</p></div>
+          </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book V · Ino</figcaption>
+            <blockquote><p>“Here, take this scarf, / tie it around your waist—it is immortal. / Nothing to fear now, neither pain nor death.” <cite>(Homer 88)</cite></p></blockquote>
+          </figure>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>The sea goddess Ino rises from the waves beside the wreck.</li><li>She gives Odysseus an immortal scarf.</li><li>Washed ashore, he is found by Princess Nausicaa.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Odysseus cannot save himself this time. The sea goddess Ino gives him an immortal scarf that keeps him from drowning, and Princess Nausicaa finds him on the shore and leads him to her parents’ palace. The Phaeacians then carry him home on one of their ships—help from outside that he could never have managed alone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return panel--flip" id="panel-15" data-act="act-return" aria-labelledby="panel-15-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">15</span><span>Stage 15 of 17</span></p>
+          <h3 class="panel__title" id="panel-15-title">Crossing the Return Threshold</h3>
+          <p class="panel__place">Home, in Disguise</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Giuseppe_Bottani_-_Ulysses_transformed_by_Athena_into_beggar,_1775.jpg" target="_blank" rel="noopener" style="--ar: 600 / 476" aria-label="Ulysses Transformed by Athena into a Beggar: open the artwork on Wikimedia Commons">
+            <img src="assets/images/stage_15_beggar.jpg" sizes="(max-width: 900px) 92vw, 50vw" alt="On a wooded shore above the sea, Athena in a plumed helmet and pink cloak, seated on a cloud, touches Odysseus with her wand, turning him into a bent old beggar with a staff." width="600" height="476" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Man of misery, whose land have I lit on now?”</p></div>
+          <div class="speech"><span class="speaker">Athena</span><p class="line">“Ah, but you never recognized me, did you?”</p></div>
+          </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XIII</figcaption>
+            <blockquote><p>“She shriveled the supple skin on his lithe limbs, / stripped the russet curls from his head” <cite>(Homer 225)</cite></p></blockquote>
+          </figure>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>Odysseus wakes on a quiet beach, his treasure piled beside him.</li><li>He doesn’t recognize his own island.</li><li>Athena touches him with her wand and turns him into an old beggar.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>The Phaeacians leave Odysseus asleep on the shore of Ithaca, and he wakes without even knowing his own home. Athena reveals the island to him and disguises him as an old beggar so he can enter his palace unrecognized. He crosses back into his ordinary world—but as a stranger in his own house.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return" id="panel-16" data-act="act-return" aria-labelledby="panel-16-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">16</span><span>Stage 16 of 17</span></p>
+          <h3 class="panel__title" id="panel-16-title">Master of Two Worlds</h3>
+          <p class="panel__place">The Bow and the Suitors</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Alaux_1812_Ulysse_et_les_pr%C3%A9tendants.jpg" target="_blank" rel="noopener" style="--ar: 905 / 704" aria-label="Ulysses and Telemachus Slaying the Suitors: open the artwork on Wikimedia Commons">
+            <img src="assets/images/stage_16_suitors.jpg" srcset="assets/images/sm/stage_16_suitors.jpg 760w, assets/images/stage_16_suitors.jpg 905w" sizes="(max-width: 900px) 92vw, 50vw" alt="In a columned hall, Odysseus draws his great bow as Telemachus charges beside him and the terrified suitors fall back, one already lying dead on the floor." width="905" height="704" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Odysseus</span><p class="line">“Your crucial test is finished, now, at last!”</p></div>
+          <div class="speech"><span class="speaker">The suitors</span><p class="line"><span class="direction">[PANIC]</span>“It’s Odysseus!”</p></div>
+          </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXII · Odysseus</figcaption>
+            <blockquote><p>“You dogs! you never imagined I’d return from Troy— / so cocksure that you bled my house to death” <cite>(Homer 365)</cite></p></blockquote>
+          </figure>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>The beggar strings the great bow no suitor could bend.</li><li>He shoots an arrow clean through twelve axes.</li><li>He throws off his rags, with Telemachus at his side.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>Disguised as a beggar, Odysseus wins the contest of the bow and then turns his arrows on the suitors who have been devouring his house. He is now master of both worlds: the cunning warrior of the wanderings and the rightful king of Ithaca. With Telemachus beside him, he takes back his home, his wife, and his throne.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel act--return panel--flip" id="panel-17" data-act="act-return" aria-labelledby="panel-17-title">
+      <div class="wrap panel__grid">
+        <header class="panel__head">
+          <p class="panel__kicker"><span class="panel__num" aria-hidden="true">17</span><span>Stage 17 of 17</span></p>
+          <h3 class="panel__title" id="panel-17-title">Freedom to Live</h3>
+          <p class="panel__place">Peace on Ithaca</p>
+        </header>
+        <div class="panel__art">
+          <a class="plate m-zoom" href="https://commons.wikimedia.org/wiki/File:Nicolai_Abildgaard_-_Odysseus_Takes_Counsel_with_Teiresias._From_Homer%C2%B4s_Odyssey_-_KMS1837_-_Statens_Museum_for_Kunst.jpg" target="_blank" rel="noopener" style="--ar: 1200 / 1000" aria-label="Odysseus Takes Counsel with Teiresias: open the artwork on Wikimedia Commons">
+            <img src="assets/images/stage_17_teiresias.jpg" srcset="assets/images/sm/stage_17_teiresias.jpg 760w, assets/images/stage_17_teiresias.jpg 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="In the dim Underworld, the old prophet Tiresias in a green cloak leans on his staff and speaks to Odysseus, who stands listening in a red cloak beside a smoking sacrifice." width="1200" height="1000" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="panel__body">
+          <div class="dialogue">
+          <div class="speech"><span class="speaker">Athena</span><p class="line">“Hold back, you men of Ithaca, back from brutal war!”</p></div>
+          <div class="speech"><span class="speaker">Narrator</span><p class="line">“He obeyed her, glad at heart.”</p></div>
+          </div>
+          <figure class="evidence">
+            <figcaption class="label">From the book · Book XXIII · Odysseus, retelling Tiresias’ prophecy</figcaption>
+            <blockquote><p>“a gentle, painless death, far from the sea it comes / to take me down, borne down with the years in ripe old age / with all my people here in blessed peace around me.” <cite>(Homer 389)</cite></p></blockquote>
+          </figure>
+          <div class="panel__notes">
+            <div class="scene">
+              <span class="label">The scene</span>
+              <ul><li>The suitors’ families march on Laertes’ farm for revenge.</li><li>Athena’s voice rings out and stops the battle.</li><li>Peace settles over Ithaca.</li></ul>
+            </div>
+            <div class="caption">
+              <span class="label">Caption</span>
+              <p>When the suitors’ families come for revenge, Athena stops the fighting and makes a lasting peace. Odysseus no longer has to prove himself: the prophet Tiresias has promised him a gentle death in old age, far from the sea, with his people at peace around him. Free from fear of death, he can finally live.</p>
             </div>
           </div>
         </div>
@@ -777,6 +1013,12 @@ ul, ol { padding: 0; list-style: none; }
 
   <section class="credits" id="credits" data-act="credits" aria-labelledby="credits-title">
     <div class="wrap">
+      <div class="works-cited">
+        <h2 class="works-cited__title" id="works-cited">Works Cited</h2>
+        <p class="works-cited__entry">Campbell, Joseph. <cite>The Hero with a Thousand Faces</cite>. Pantheon Books, 1949.</p>
+        <p class="works-cited__entry">Homer. <cite>The Odyssey</cite>. Translated by Robert Fagles, Penguin Books, 1996.</p>
+        <p class="works-cited__note">Page numbers in the quotes refer to the numbered class edition of the Fagles translation. Campbell’s stages follow the meaning of the story rather than its exact timeline, and Homer himself tells the wanderings as a flashback (Books IX–XII), so a few stages step back in time.</p>
+      </div>
       <div class="credits__head">
         <p class="label">Sources &amp; attribution</p>
         <h2 class="credits__title" id="credits-title">The art of the story</h2>
@@ -822,7 +1064,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_01.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 01 · The Ordinary World</p>
+              <p class="credit__panel">Before the journey · The Ordinary World</p>
               <p class="credit__title">Penelope and Telemachus</p>
               <p class="credit__artist">Hector Leroux (French, 1829–1900), before 1900. Oil on canvas.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Hector_Leroux--Penelope_and_Telemachus.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Penelope and Telemachus</span></a></p>
@@ -831,7 +1073,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_02.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 02 · The Call to Adventure</p>
+              <p class="credit__panel">Stage 1 · The Call to Adventure</p>
               <p class="credit__title">The Embarkation of Ulysses</p>
               <p class="credit__artist">Erastus Salisbury Field (American, 1805–1900), c. 1844. Oil on canvas.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:The_Embarkation_of_Ulysses_by_Erastus_Salisbury_Field.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Embarkation of Ulysses</span></a></p>
@@ -840,7 +1082,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_03.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 03 · Refusal of the Call</p>
+              <p class="credit__panel">Stage 2 · Refusal of the Call</p>
               <p class="credit__title">Odysseus Fakes Insanity</p>
               <p class="credit__artist">Unknown artist, early 17th century. Tapestry, Ptuj Ormož Regional Museum, Slovenia.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus_fakes_insanity_(Ptuj_Ormo%C5%BE_Regional_Museum).jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Fakes Insanity</span></a></p>
@@ -849,7 +1091,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_04.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 04 · Meeting with the Mentor</p>
+              <p class="credit__panel">Stage 3 · Supernatural Aid</p>
               <p class="credit__title">Athena Appearing to Odysseus to Reveal the Island of Ithaca</p>
               <p class="credit__artist">Giuseppe Bottani (Italian, 1717–1784), 18th century. Oil on canvas.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Athena_appearing_to_Odysseus_to_reveal_the_Island_of_Ithaca_by_Giuseppe_Bottani.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Athena Appearing to Odysseus to Reveal the Island of Ithaca</span></a></p>
@@ -858,7 +1100,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_05.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 05 · Crossing the Threshold</p>
+              <p class="credit__panel">Stage 4 · Crossing the First Threshold</p>
               <p class="credit__title">The Ship of Ulysses between Scylla and Charybdis</p>
               <p class="credit__artist">Adolf Hirémy-Hirschl (1860–1933), c. 1910. Photograph by Sailko, 2020.</p>
               <p class="credit__meta"><span>CC BY 3.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Adolf_hir%C3%A9my-hirschl,_la_nave_di_ulisse_tra_scilla_e_cariddi,_1910_ca._(kunkel_fine_art,_monaco_di_b.).jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Ship of Ulysses between Scylla and Charybdis</span></a></p>
@@ -867,7 +1109,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_06.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 06 · Belly of the Whale</p>
+              <p class="credit__panel">Stage 5 · Belly of the Whale</p>
               <p class="credit__title">Ulysses and Calypso</p>
               <p class="credit__artist">Arnold Böcklin (Swiss, 1827–1901), 1882. Oil on canvas.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_008.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and Calypso</span></a></p>
@@ -876,7 +1118,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_07.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 07 · Road of Trials</p>
+              <p class="credit__panel">Stage 6 · Road of Trials</p>
               <p class="credit__title">The Blinding of Polyphemus</p>
               <p class="credit__artist">Alessandro Allori (Italian, 1535–1607), 1580. Fresco.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Alessandro_Allori_-_The_Blinding_of_Polyphemus.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: The Blinding of Polyphemus</span></a></p>
@@ -885,7 +1127,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_08.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 08 · Meeting with the Goddess</p>
+              <p class="credit__panel">Stage 7 · Meeting with the Goddess</p>
               <p class="credit__title">Penelope at Her Loom</p>
               <p class="credit__artist">Angelica Kauffmann (Swiss-Austrian, 1741–1807), 1764. Brighton Museum &amp; Art Gallery.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Angelica_Kauffmann_(1741-1807)_-_Penelope_at_Her_Loom_-_FAH1975.33_-_Brighton_Museum_%5E_Art_Gallery.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Penelope at Her Loom</span></a></p>
@@ -894,7 +1136,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_09.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 09 · Woman as Temptress</p>
+              <p class="credit__panel">Stage 8 · Woman as Temptress</p>
               <p class="credit__title">Ulysses and the Sirens</p>
               <p class="credit__artist">Herbert James Draper (English, 1867–1920), c. 1909. Oil on canvas.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Draper_Herbert_James_Ulysses_and_the_Sirens.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and the Sirens</span></a></p>
@@ -903,7 +1145,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_10.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 10 · Atonement with the Father</p>
+              <p class="credit__panel">Stage 9 · Atonement with the Father</p>
               <p class="credit__title">Odysseus with the Aged Laertes</p>
               <p class="credit__artist">Theodoor van Thulden (Flemish, 1606–1669). Engraving from <cite>Les Images ou Tableaux de Platte Peinture de Philostrate</cite>.</p>
               <p class="credit__meta"><span>Free Art License</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Odysseus3.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus with the Aged Laertes</span></a></p>
@@ -912,7 +1154,7 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_11.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 11 · Apotheosis</p>
+              <p class="credit__panel">Stage 10 · Apotheosis</p>
               <p class="credit__title">Odysseus at the Phaeacians’ Games</p>
               <p class="credit__artist">Louis Petitot (French, 1794–1862), 1819; installed 1824. Château de Fontainebleau. Photograph by Daniel Villafruela, 2017.</p>
               <p class="credit__meta"><span>CC BY-SA 4.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Fontainebleau-Ulysse-20170625.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus at the Phaeacians’ Games</span></a></p>
@@ -921,19 +1163,64 @@ ul, ol { padding: 0; list-style: none; }
           <li class="credit">
             <img src="assets/images/thumbs/panel_12.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Panel 12 · The Ultimate Boon</p>
+              <p class="credit__panel">Stage 11 · The Ultimate Boon</p>
               <p class="credit__title">Ulysses and Penelope</p>
               <p class="credit__artist">Francesco Primaticcio (Italian, 1504–1570), c. 1560. Oil on canvas, Toledo Museum of Art.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Ulysses_and_Penelope.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and Penelope</span></a></p>
             </div>
           </li>
           <li class="credit">
+            <img src="assets/images/thumbs/stage_12_circe.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Stage 12 · Refusal of the Return</p>
+              <p class="credit__title">Circe Offering the Cup to Ulysses</p>
+              <p class="credit__artist">John William Waterhouse (English, 1849–1917), 1891. Oil on canvas, Gallery Oldham.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Circe_Offering_the_Cup_to_Odysseus.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Circe Offering the Cup to Ulysses</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
             <img src="assets/images/thumbs/panel_13.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
             <div>
-              <p class="credit__panel">Coda · Refusal of the Return</p>
+              <p class="credit__panel">Stage 13 · Magic Flight</p>
               <p class="credit__title">Odysseus Takes Leave of Calypso</p>
               <p class="credit__artist">Friedrich Preller the Elder (German, 1804–1878), 1864. Bavarian State Painting Collections.</p>
               <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Friedrich_Preller_d._%C3%84._-_Odysseus_nimmt_Abschied_von_Kalypso_-_11545_-_Bavarian_State_Painting_Collections.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Takes Leave of Calypso</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/stage_14_nausicaa.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Stage 14 · Rescue from Without</p>
+              <p class="credit__title">Ulysse et Nausicaa</p>
+              <p class="credit__artist">Louis-Marie Baader (French, 1828–1920), 1867. Musée Bernard d’Agesci, Niort. Photograph by Manet75.</p>
+              <p class="credit__meta"><span>CC BY-SA 4.0</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Baader,_Ulysse_et_Nausicaa,_1867.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysse et Nausicaa</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/stage_15_beggar.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Stage 15 · Crossing the Return Threshold</p>
+              <p class="credit__title">Ulysses Transformed by Athena into a Beggar</p>
+              <p class="credit__artist">Giuseppe Bottani (Italian, 1717–1784), 1775. Oil on canvas.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Giuseppe_Bottani_-_Ulysses_transformed_by_Athena_into_beggar,_1775.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses Transformed by Athena into a Beggar</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/stage_16_suitors.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Stage 16 · Master of Two Worlds</p>
+              <p class="credit__title">Ulysses and Telemachus Slaying the Suitors</p>
+              <p class="credit__artist">Attributed to Jean Alaux (French, 1786–1864), 1812. Private collection.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Alaux_1812_Ulysse_et_les_pr%C3%A9tendants.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Ulysses and Telemachus Slaying the Suitors</span></a></p>
+            </div>
+          </li>
+          <li class="credit">
+            <img src="assets/images/thumbs/stage_17_teiresias.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="credit__panel">Stage 17 · Freedom to Live</p>
+              <p class="credit__title">Odysseus Takes Counsel with Teiresias</p>
+              <p class="credit__artist">Nicolai Abildgaard (Danish, 1743–1809), 1809. Statens Museum for Kunst, Copenhagen.</p>
+              <p class="credit__meta"><span>Public domain</span><a class="link" href="https://commons.wikimedia.org/wiki/File:Nicolai_Abildgaard_-_Odysseus_Takes_Counsel_with_Teiresias._From_Homer%C2%B4s_Odyssey_-_KMS1837_-_Statens_Museum_for_Kunst.jpg" target="_blank" rel="noopener">Wikimedia Commons<span class="visually-hidden">: Odysseus Takes Counsel with Teiresias</span></a></p>
             </div>
           </li>
       </ol>
@@ -943,7 +1230,7 @@ ul, ol { padding: 0; list-style: none; }
 
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <p><span class="site-footer__name">The Odyssey</span> · A Hero’s Journey in Thirteen Panels · Story text from the supplied storyboard; artwork from Wikimedia Commons, credited above.</p>
+    <p><span class="site-footer__name">The Odyssey</span> · A Hero’s Journey in Seventeen Stages · Quotes from Homer, translated by Robert Fagles; artwork from Wikimedia Commons, credited above.</p>
     <a class="site-footer__top" href="#top" data-edge-free>Back to the top</a>
   </div>
 </footer>

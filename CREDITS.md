@@ -36,3 +36,21 @@ Every image on `index.html` is an existing artwork, sculpture, or historical pho
 - **Free Art License** (Panel 10 engraving): license text at <https://artlibre.org/licence/lal/en/>.
 - All public-domain works are reproduced as two-dimensional artworks or faithful photographic reproductions of works in the public domain.
 - Panel 10 corrects the supplied storyboard's `[WEPS]` to `[WEEPS]`. All other story text follows the supplied storyboard.
+
+## Return stages (added with the 17-stage update)
+
+The Coda's painting (Preller, *Odysseus Takes Leave of Calypso*) now illustrates Stage 13, Magic Flight.
+
+| Stage | Artwork | Artist / date | License | Source |
+|-------|---------|---------------|---------|--------|
+| 12 · Refusal of the Return | *Circe Offering the Cup to Ulysses* (Gallery Oldham) | John William Waterhouse (English, 1849–1917), 1891. Oil on canvas. | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Circe_Offering_the_Cup_to_Odysseus.jpg) |
+| 14 · Rescue from Without | *Ulysse et Nausicaa* (Musée Bernard d’Agesci, Niort; photograph by Manet75, cropped to the painting) | Louis-Marie Baader (French, 1828–1920), 1867. | CC BY-SA 4.0 (photograph) | [Commons](https://commons.wikimedia.org/wiki/File:Baader,_Ulysse_et_Nausicaa,_1867.jpg) |
+| 15 · Crossing the Return Threshold | *Ulysses Transformed by Athena into a Beggar* | Giuseppe Bottani (Italian, 1717–1784), 1775. Oil on canvas. | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Giuseppe_Bottani_-_Ulysses_transformed_by_Athena_into_beggar,_1775.jpg) |
+| 16 · Master of Two Worlds | *Ulysses and Telemachus Slaying the Suitors* (private collection) | Attributed to Jean Alaux (French, 1786–1864), 1812. | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Alaux_1812_Ulysse_et_les_pr%C3%A9tendants.jpg) |
+| 17 · Freedom to Live | *Odysseus Takes Counsel with Teiresias* (Statens Museum for Kunst) | Nicolai Abildgaard (Danish, 1743–1809), 1809. | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Nicolai_Abildgaard_-_Odysseus_Takes_Counsel_with_Teiresias._From_Homer%C2%B4s_Odyssey_-_KMS1837_-_Statens_Museum_for_Kunst.jpg) |
+
+- **CC BY-SA 4.0** (Stage 14 photograph): attribution to Manet75; license text at <https://creativecommons.org/licenses/by-sa/4.0/>.
+
+## Text
+
+Quotations are from Homer, *The Odyssey*, translated by Robert Fagles (Penguin Books, 1996). Page numbers refer to the numbered class edition of the translation.
